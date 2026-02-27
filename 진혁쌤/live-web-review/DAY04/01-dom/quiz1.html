@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>퀴즈 1 — createElement로 카드 만들기</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Fira+Code:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Noto Sans KR", sans-serif;
+        background: #f5f5f7;
+        color: #1d1d1f;
+        min-height: 100vh;
+        line-height: 1.75;
+      }
+      .top-bar {
+        padding: 16px 24px;
+        background: #fff;
+        border-bottom: 1px solid #e5e5e7;
+      }
+      .top-bar a {
+        color: #4f46e5;
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .wrap {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 48px 24px 80px;
+      }
+      h1 {
+        font-size: 1.6rem;
+        font-weight: 900;
+        color: #1d1d1f;
+        margin-bottom: 6px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background: #fff7ed;
+        color: #ea580c;
+        margin-bottom: 20px;
+      }
+      .mission {
+        background: #fff;
+        border: 1px solid #e5e5e7;
+        border-radius: 12px;
+        padding: 24px;
+        margin: 20px 0;
+      }
+      .mission h3 {
+        color: #4f46e5;
+        font-size: 1rem;
+        margin-bottom: 10px;
+      }
+      .mission p,
+      .mission li {
+        color: #6b6b6e;
+        font-size: 0.92rem;
+      }
+      .mission ol {
+        padding-left: 20px;
+        margin-top: 8px;
+      }
+      .mission li {
+        margin-bottom: 4px;
+      }
+      pre {
+        background: #fff;
+        border: 1px solid #e5e5e7;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 16px 0;
+        overflow-x: auto;
+        font-family: "Fira Code", monospace;
+        font-size: 0.85rem;
+        color: #4338ca;
+        line-height: 1.7;
+      }
+      code {
+        font-family: "Fira Code", monospace;
+        background: #eef2ff;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.88rem;
+        color: #4f46e5;
+      }
+      .hint-btn {
+        background: #fff;
+        border: 1px solid #e5e5e7;
+        color: #4f46e5;
+        padding: 8px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.88rem;
+        margin-top: 12px;
+        font-family: "Noto Sans KR", sans-serif;
+      }
+      .hint-btn:hover {
+        background: #eef2ff;
+      }
+      .hint {
+        display: none;
+        background: #eef2ff;
+        border-left: 3px solid #4f46e5;
+        padding: 16px 20px;
+        border-radius: 0 8px 8px 0;
+        margin-top: 16px;
+        color: #3730a3;
+        font-size: 0.9rem;
+      }
+      .answer {
+        display: none;
+        margin-top: 24px;
+      }
+      .answer-btn {
+        background: #4f46e5;
+        color: #fff;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.92rem;
+        font-family: "Noto Sans KR", sans-serif;
+        font-weight: 700;
+      }
+      .answer-btn:hover {
+        background: #4338ca;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid #e5e5e7;
+        margin: 32px 0;
+      }
+      #practice-area {
+        background: #fafafa;
+        border: 2px dashed #d1d5db;
+        border-radius: 12px;
+        padding: 24px;
+        margin: 20px 0;
+        min-height: 120px;
+      }
+      #practice-area .card {
+        background: #fff;
+        border: 1px solid #e5e5e7;
+        border-radius: 10px;
+        padding: 16px;
+        margin: 8px 0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      }
+      #practice-area .card h3 {
+        color: #1d1d1f;
+        margin-bottom: 4px;
+      }
+      #practice-area .card p {
+        color: #6b6b6e;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar"><a href="../index.html">← 목차로 돌아가기</a></div>
+    <div class="wrap">
+      <span class="badge">퀴즈 1</span>
+      <h1>createElement로 카드 만들기</h1>
+      <div class="mission">
+        <h3>📝 미션</h3>
+        <p>
+          아래 <b>#practice-area</b> 안에 자바스크립트만으로 카드 요소를
+          생성하여 추가하세요.
+        </p>
+        <ol>
+          <li>
+            <code>div</code> 요소를 생성하고 클래스 <code>"card"</code>를
+            추가하세요.
+          </li>
+          <li>
+            그 안에 <code>h3</code> 요소를 생성하고 텍스트
+            <b>"나의 첫 카드"</b>를 넣으세요.
+          </li>
+          <li>
+            <code>p</code> 요소를 생성하고 텍스트
+            <b>"JavaScript로 만들었습니다!"</b>를 넣으세요.
+          </li>
+          <li>
+            <code>h3</code>와 <code>p</code>를 <code>div</code>의 자식으로
+            추가하세요.
+          </li>
+          <li>
+            완성된 <code>div</code>를 <code>#practice-area</code>에 추가하세요.
+          </li>
+        </ol>
+      </div>
+      <div id="practice-area">
+        <p style="color: #999; font-size: 0.85rem">
+          👇 여기에 카드가 나타나야 합니다
+        </p>
+      </div>
+      <pre>&lt;script&gt;
+      <script>
+      // 1. div 요소 생성 & 클래스 "card" 추가
+      const divTag = document.createElement("div");
+      // divTag.setAttribute("class", "card");
+      divTag.classList.add('card');
+      // 2. h3 요소 생성 & 텍스트 설정
+      const h3Tag = document.createElement("h3")
+      h3Tag.textContent = "h3 태그 내용"
+      
+      // 3. p 요소 생성 & 텍스트 설정
+      const pTag = document.createElement("p");
+      pTag.textContent = "JavaScript로 만들었습니다!"
+
+      // 4. h3, p를 div의 자식으로 추가
+      divTag.appendChild(h3Tag);
+      divTag.appendChild(pTag);
+
+      // 5. div를 #practice-area에 추가
+      const practiceTag = document.querySelector("#practice-area");
+      practiceTag.appendChild(divTag);
+      </script>
+
+&lt;/script&gt;</pre>
+      <button
+        class="hint-btn"
+        onclick="document.getElementById('hint1').style.display = 'block'"
+      >
+        💡 힌트 보기
+      </button>
+      <div class="hint" id="hint1">
+        <code>document.createElement("태그명")</code>으로 요소를 생성하고,<br />
+        <code>.classList.add("클래스명")</code>으로 클래스를 추가하고,<br />
+        <code>.textContent = "텍스트"</code>로 내용을 넣고,<br />
+        <code>부모.appendChild(자식)</code>으로 삽입합니다.
+      </div>
+      <hr />
+      <button
+        class="answer-btn"
+        onclick="
+          document.getElementById('answer1').style.display = 'block';
+          runAnswer();
+        "
+      >
+        정답 보기 & 실행
+      </button>
+      <div class="answer" id="answer1">
+        <pre>
+const cardDiv = document.createElement("div");
+cardDiv.classList.add("card");
+
+const h3Tag = document.createElement("h3");
+h3Tag.textContent = "나의 첫 카드";
+
+const pTag = document.createElement("p");
+pTag.textContent = "JavaScript로 만들었습니다!";
+
+cardDiv.appendChild(h3Tag);
+cardDiv.appendChild(pTag);
+
+document.querySelector("#practice-area").appendChild(cardDiv);</pre
+        >
+      </div>
+    </div>
+    <script>
+      function runAnswer() {
+        if (document.querySelector("#practice-area .card")) return;
+        const cardDiv = document.createElement("div");
+        cardDiv.classList.add("card");
+        const h3Tag = document.createElement("h3");
+        h3Tag.textContent = "나의 첫 카드";
+        const pTag = document.createElement("p");
+        pTag.textContent = "JavaScript로 만들었습니다!";
+        cardDiv.appendChild(h3Tag);
+        cardDiv.appendChild(pTag);
+        document.querySelector("#practice-area").appendChild(cardDiv);
+      }
+    </script>
+  </body>
+</html>

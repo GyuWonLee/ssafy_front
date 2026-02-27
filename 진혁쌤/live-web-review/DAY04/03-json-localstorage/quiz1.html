@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>퀴즈 1 — JSON 변환 연습</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Fira+Code:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Noto Sans KR", sans-serif;
+        background: #f5f5f7;
+        color: #1d1d1f;
+        min-height: 100vh;
+        line-height: 1.75;
+      }
+      .top-bar {
+        padding: 16px 24px;
+        background: #fff;
+        border-bottom: 1px solid #e5e5e7;
+      }
+      .top-bar a {
+        color: #4f46e5;
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .wrap {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 48px 24px 80px;
+      }
+      h1 {
+        font-size: 1.6rem;
+        font-weight: 900;
+        margin-bottom: 6px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background: #fff7ed;
+        color: #ea580c;
+        margin-bottom: 20px;
+      }
+      .mission {
+        background: #fff;
+        border: 1px solid #e5e5e7;
+        border-radius: 12px;
+        padding: 24px;
+        margin: 20px 0;
+      }
+      .mission h3 {
+        color: #4f46e5;
+        font-size: 1rem;
+        margin-bottom: 10px;
+      }
+      .mission p,
+      .mission li {
+        color: #6b6b6e;
+        font-size: 0.92rem;
+      }
+      .mission ol {
+        padding-left: 20px;
+        margin-top: 8px;
+      }
+      .mission li {
+        margin-bottom: 4px;
+      }
+      pre {
+        background: #fff;
+        border: 1px solid #e5e5e7;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 16px 0;
+        overflow-x: auto;
+        font-family: "Fira Code", monospace;
+        font-size: 0.85rem;
+        color: #4338ca;
+        line-height: 1.7;
+      }
+      code {
+        font-family: "Fira Code", monospace;
+        background: #eef2ff;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.88rem;
+        color: #4f46e5;
+      }
+      .hint-btn {
+        background: #fff;
+        border: 1px solid #e5e5e7;
+        color: #4f46e5;
+        padding: 8px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.88rem;
+        margin: 12px 8px 0 0;
+        font-family: "Noto Sans KR", sans-serif;
+      }
+      .hint-btn:hover {
+        background: #eef2ff;
+      }
+      .hint {
+        display: none;
+        background: #eef2ff;
+        border-left: 3px solid #4f46e5;
+        padding: 16px 20px;
+        border-radius: 0 8px 8px 0;
+        margin-top: 16px;
+        color: #3730a3;
+        font-size: 0.9rem;
+      }
+      .answer {
+        display: none;
+        margin-top: 24px;
+      }
+      .answer-btn {
+        background: #4f46e5;
+        color: #fff;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.92rem;
+        font-family: "Noto Sans KR", sans-serif;
+        font-weight: 700;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid #e5e5e7;
+        margin: 32px 0;
+      }
+      #practice-area {
+        background: #fff;
+        border: 1px solid #e5e5e7;
+        border-radius: 12px;
+        padding: 24px;
+        margin: 20px 0;
+      }
+      textarea {
+        width: 100%;
+        background: #fafafa;
+        border: 1px solid #d1d5db;
+        color: #1d1d1f;
+        padding: 14px;
+        border-radius: 8px;
+        font-family: "Fira Code", monospace;
+        font-size: 0.85rem;
+        resize: vertical;
+        min-height: 80px;
+        margin: 8px 0;
+      }
+      .run-btn {
+        background: #059669;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 0.9rem;
+        margin: 8px 4px 0 0;
+        font-family: "Noto Sans KR", sans-serif;
+      }
+      .run-btn:hover {
+        background: #047857;
+      }
+      #output {
+        background: #fafafa;
+        border: 1px solid #e5e5e7;
+        border-radius: 8px;
+        padding: 14px;
+        margin-top: 12px;
+        font-family: "Fira Code", monospace;
+        font-size: 0.85rem;
+        min-height: 40px;
+        white-space: pre-wrap;
+        color: #6b6b6e;
+      }
+      .section-label {
+        color: #059669;
+        font-size: 0.88rem;
+        font-weight: 700;
+        margin-top: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar"><a href="../index.html">← 목차로 돌아가기</a></div>
+    <div class="wrap">
+      <span class="badge">퀴즈 1</span>
+      <h1>JSON 변환 연습</h1>
+      <div class="mission">
+        <h3>📝 미션</h3>
+        <ol>
+          <li>
+            아래 JavaScript 객체를 <code>JSON.stringify()</code>로 JSON 문자열로
+            변환하세요.
+          </li>
+          <li>변환된 문자열의 <code>typeof</code>를 확인하세요.</li>
+          <li>
+            다시 <code>JSON.parse()</code>로 객체로 복원하고,
+            <code>name</code> 속성을 꺼내보세요.
+          </li>
+          <li>배열도 JSON 변환이 되는지 테스트해보세요.</li>
+        </ol>
+      </div>
+      <div id="practice-area">
+        <p class="section-label">주어진 데이터:</p>
+          <script>
+            const student = {
+              name: "이영희", age: 22,
+              skills: ["JavaScript", "HTML", "CSS"],
+              isActive: true
+            };
+
+            // JS 객체 -> 문자열 (JSON)
+            const jsonString = JSON.stringify(student);
+            // console.log("JS객체", student);
+            // console.log("문자열", jsonString);
+            console.log(typeof jsonString); // 문자열이 맞구나!!
+            
+            // 문자열 JSON -> JS 객체
+            const obj = JSON.parse(jsonString);
+            console.log(typeof obj, obj);
+          </script>
+</textarea
+        >
+        <button class="run-btn" id="runBtn">▶ 실행</button>
+        <div id="output"></div>
+      </div>
+      <div class="mission" style="margin-top: 24px">
+        <h3>🤔 추가 문제</h3>
+        <p>아래 코드의 결과를 예측해보세요:</p>
+        <pre style="margin: 8px 0; color: #4338ca">
+const data = '{"x": 10, "y": 20}';
+const obj = JSON.parse(data);
+console.log(obj.x + obj.y);  // 결과: ???
+
+const bad = JSON.parse("hello");  // 결과: ???</pre
+        >
+      </div>
+      <button
+        class="hint-btn"
+        onclick="document.getElementById('hint1').style.display = 'block'"
+      >
+        💡 힌트 보기
+      </button>
+      <div class="hint" id="hint1">
+        첫 번째: <code>obj.x + obj.y</code>는 <b>30</b><br />두 번째: 유효하지
+        않은 JSON이므로 <b>SyntaxError</b> 발생!
+      </div>
+      <hr />
+      <button
+        class="answer-btn"
+        onclick="document.getElementById('answer1').style.display = 'block'"
+      >
+        정답 확인
+      </button>
+      <div class="answer" id="answer1"></div>
+    </div>
+    <script>
+
+      document.querySelector("#runBtn").addEventListener("click", function () {
+        const code = document.querySelector("#codeInput").value;
+        const output = document.querySelector("#output");
+        output.textContent = "";
+        const orig = console.log;
+        const logs = [];
+        console.log = function (...a) {
+          logs.push(
+            a
+              .map((x) =>
+                typeof x === "object" ? JSON.stringify(x) : String(x),
+              )
+              .join(" "),
+          );
+        };
+        try {
+          eval(code);
+          output.textContent = logs.join("\n");
+          output.style.color = "#059669";
+        } catch (e) {
+          output.textContent = "❌ Error: " + e.message;
+          output.style.color = "#ef4444";
+        }
+        console.log = orig;
+      });
+    </script>
+  </body>
+</html>

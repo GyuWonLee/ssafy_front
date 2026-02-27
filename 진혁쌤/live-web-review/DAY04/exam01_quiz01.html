@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // 함수 선언식...! (호이스팅 현상이 발생하는 함수 선언 방법)
+      // -> `function` 이라는 키워드를 먼저 사용해서 "함수"를 선언하는 방식...!
+      // ***호이스팅 : 선언해둔 변수(함수)가  마치 최상위에 선언이 된 것처럼 동작!!!
+      const result = add(3, 5); // 호출!
+      function add(num1, num2) {
+        // console.log(num1 + num2);
+
+        // num1 + num2 더한 값을 반환!
+        return num1 + num2;
+      }
+
+      console.log("결과 값은 : " + result);
+    </script>
+  </body>
+</html>

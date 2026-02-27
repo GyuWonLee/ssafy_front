@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>연습문제 02 - 객체, 메서드, this</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background: #f8f9fa; color: #333; }
+    h1 { color: #2c3e50; border-bottom: 3px solid #e74c3c; padding-bottom: 10px; }
+    h2 { color: #c0392b; margin-top: 30px; }
+    .problem { background: #fff; border-left: 4px solid #e74c3c; padding: 15px 20px; margin: 15px 0; border-radius: 0 8px 8px 0; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .hint { background: #fff3cd; border-left: 4px solid #ffc107; padding: 10px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; font-size: 0.9em; }
+    code { background: #e9ecef; padding: 2px 6px; border-radius: 4px; font-size: 0.95em; }
+    pre { background: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 8px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+
+  <h1>📝 연습문제 02 - 객체, 메서드, this</h1>
+
+  <h2>문제 1: 객체 생성</h2>
+  <div class="problem">
+    <p>아래 정보를 가진 <code>student</code> 객체를 만드세요.</p>
+    <ul>
+      <li>이름: "김철수"</li>
+      <li>나이: 22</li>
+      <li>전공: "컴퓨터공학"</li>
+      <li>학점: 3.8</li>
+    </ul>
+    <p>그리고 <strong>점(.) 표기법</strong>과 <strong>대괄호([]) 표기법</strong>으로 각각 이름을 출력하세요.</p>
+  </div>
+
+  <h2>문제 2: 속성 추가/삭제</h2>
+  <div class="problem">
+    <p>문제 1에서 만든 <code>student</code> 객체에:</p>
+    <ol>
+      <li><code>email</code> 속성을 <code>"cs@school.com"</code>으로 추가하세요.</li>
+      <li><code>학점</code> 속성을 삭제하세요.</li>
+      <li>최종 객체를 콘솔에 출력하세요.</li>
+    </ol>
+  </div>
+
+  <h2>문제 3: 메서드 작성</h2>
+  <div class="problem">
+    <p><code>calculator</code> 객체를 만들고, 아래 메서드를 추가하세요.</p>
+    <ul>
+      <li><code>add(a, b)</code> : 두 수의 합 반환</li>
+      <li><code>subtract(a, b)</code> : 두 수의 차 반환</li>
+      <li><code>multiply(a, b)</code> : 두 수의 곱 반환</li>
+    </ul>
+    <p>테스트: <code>calculator.add(10, 5)</code> → 15</p>
+  </div>
+
+  <h2>문제 4: this 키워드</h2>
+  <div class="problem">
+    <p>아래 <code>person</code> 객체에 <code>introduce()</code> 메서드를 추가하세요.</p>
+    <p><code>this</code>를 사용하여 <code>"안녕하세요, 저는 홍길동이고 25살입니다."</code>를 반환해야 합니다.</p>
+    <pre>
+const person = {
+  name: "홍길동",
+  age: 25,
+  // introduce 메서드를 여기에 작성하세요
+}</pre>
+  </div>
+
+  <h2>문제 5: this 결과 예측</h2>
+  <div class="problem">
+    <p>아래 코드의 실행 결과를 <strong>예측</strong>한 뒤, 실행해서 확인하세요.</p>
+    <pre>
+const dog = {
+  name: "멍멍이",
+  bark: function() {
+    console.log(this.name + "가 짖습니다!");
+  },
+  barkArrow: () => {
+    console.log(this.name + "가 짖습니다!");
+  }
+}
+
+dog.bark();       // 결과는?
+dog.barkArrow();  // 결과는?
+
+const barkFunc = dog.bark;
+barkFunc();       // 결과는?</pre>
+    <div class="hint">💡 힌트: 일반 함수의 this는 호출 방식에 따라 결정되고, 화살표 함수는 자신만의 this가 없습니다.</div>
+  </div>
+
+  <h2>문제 6: 단축 속성 & 구조 분해 할당</h2>
+  <div class="problem">
+    <p>(1) 아래 변수들을 <strong>단축 속성</strong>을 사용하여 객체로 만드세요.</p>
+    <pre>
+let title = "자바스크립트 입문";
+let author = "홍길동";
+let price = 25000;
+// → book 객체를 단축 속성으로 생성</pre>
+    <p>(2) 아래 객체에서 <strong>구조 분해 할당</strong>으로 name과 city를 꺼내세요.</p>
+    <pre>
+const user = { name: "이영희", city: "서울", job: "개발자" };
+// → 구조 분해 할당으로 name, city 추출</pre>
+  </div>
+
+  <h2>문제 7: 전개 구문으로 객체 병합</h2>
+  <div class="problem">
+    <p>아래 두 객체를 <strong>전개 구문(…)</strong>으로 병합하여 <code>mergedUser</code>를 만드세요.</p>
+    <p>단, <code>age</code>는 <strong>28</strong>로 덮어써야 합니다.</p>
+    <pre>
+const defaults = { name: "게스트", age: 0, theme: "light" };
+const userSettings = { name: "김철수", age: 25 };
+// → mergedUser 만들기 (age는 28로)</pre>
+  </div>
+
+  <h2>문제 8: 옵셔널 체이닝</h2>
+  <div class="problem">
+    <p>아래 코드에서 에러가 나지 않도록 <strong>옵셔널 체이닝(?. )</strong>을 사용하여 수정하세요.</p>
+    <pre>
+const company = {
+  name: "테크회사",
+  ceo: {
+    name: "박대표"
+  }
+};
+
+// 에러 발생 가능한 코드들을 안전하게 수정하세요
+console.log(company.ceo.name);           // 이건 OK
+console.log(company.cto.name);           // 에러! cto가 없음
+console.log(company.ceo.address.city);   // 에러! address가 없음</pre>
+  </div>
+
+  <script>
+    console.log("=== 연습문제 02: 객체, 메서드, this ===");
+    console.log("각 문제를 이 script 태그 안에서 풀어보세요!");
+    console.log("======================================");
+
+    // ✏️ 문제 1: 객체 생성
+
+
+    // ✏️ 문제 2: 속성 추가/삭제
+
+
+    // ✏️ 문제 3: 메서드 작성
+
+
+    // ✏️ 문제 4: this 키워드
+
+
+    // ✏️ 문제 5: this 결과 예측 (먼저 예측한 후 코드 실행)
+
+
+    // ✏️ 문제 6: 단축 속성 & 구조 분해 할당
+
+
+    // ✏️ 문제 7: 전개 구문
+
+
+    // ✏️ 문제 8: 옵셔널 체이닝
+
+
+  </script>
+
+</body>
+</html>

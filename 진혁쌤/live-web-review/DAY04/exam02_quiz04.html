@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // JS 객체 선언(할당)
+      const person = {
+        name: "홍길동",
+        age: 25,
+        // introduce 메서드를 여기에 작성하세요
+        introduce: function () {
+          // this를 사용하지 않고, name, age 속성을 가져오겠다...!
+          // return "안녕하세요, 저는" + person.name + "이고 " + person.age + "살 입니다."
+          // this 라는 키워드를 통해서 "나 자신"의 객체의 값을 접근이 가능!
+          return (
+            "안녕하세요, 저는 " + this.name + "이고 " + this.age + "살 입니다."
+          );
+        },
+
+        getAge: () => {
+          return this.age;
+        },
+      };
+
+      // 주의할 점..! this라는 키워드는 누가 호출했냐에 따라서
+      // 동적으로(런타임) 대상이 결정이 된다.....!
+
+      console.log(person.introduce()); // person이라는 객체가 introduce
+
+      const myFunction = person.introduce;
+      // 시험에서 많이 나옴!!!!!!!!!!
+
+      console.log(myFunction()); // 호출이 특정 대상이 없으면,, -> 전역 객체 (window)
+
+      // 함수를 외부에 선언해서 주입하는 방식으로 메서드를 할당!
+      // 자신의 함수가 없어서 자기 자신의 화살표 함수가 된다. this
+      const getName = function () {
+        const myName = () => this.name;
+        return myName();
+      };
+
+      person.getName = getName;
+
+      console.log(person.getName()); // person으로부터 호출...! this == person
+
+      // * 특징: 화살표 함수의 경우에는 선언 시에 `this`가 결정!
+      //          -> 자기 자신만의 this를 가질 수 없는 친구..!
+      console.log(person.getAge());
+    </script>
+  </body>
+</html>

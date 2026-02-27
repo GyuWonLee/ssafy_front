@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang=ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Button 실습</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- <button onclick="clickEvent()" id="myBtn">+</button> -->
+    <button id="myBtn">+</button>
+    <p id="cnt">0</p>
+  </div>
+
+
+  <script>
+    // 코드를 작성하시오.
+    function clickEvent(){
+      console.log("클릭이 되었다!");
+    }
+    const pTag = document.getElementById("cnt")
+    pTag.onclick = function(){
+      alert('클릭')
+    }
+
+    // 1. 버튼를 가져온다.
+    const btn = document.querySelector('#myBtn');
+    
+    // 2. cnt 변수를 준비해서 -> p태그 안의 값으로 사용을 하자 
+    let cnt = 0; // const는 안된당 값이 바뀌어야하니깐
+
+    // 3. 가져온 버튼에 클릭 이벤트를 작성한다.
+    // 인자에 직접 써서 어려워한당.. function -> 콜백함수
+    btn.addEventListener('click', function(){
+      // 3-1. cnt 변수를 증가시킨다.
+      cnt += 1;
+      // cnt++;
+      // cnt++ 이나 += 1이나 뭐든 상관없당
+      // 3-2. p태그의 요소를 가지고 와서, 내용을 cnt 값으로 바꾼다.
+      document.querySelector('#cnt').innerText = cnt;
+    
+    });
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>응용 — 메모장 (localStorage 활용)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Noto Sans KR',sans-serif;background:#f5f5f7;color:#1d1d1f;min-height:100vh;line-height:1.75}
+    .top-bar{padding:16px 24px;background:#fff;border-bottom:1px solid #e5e5e7}
+    .top-bar a{color:#4f46e5;text-decoration:none;font-size:0.9rem}
+    .wrap{max-width:780px;margin:0 auto;padding:48px 24px 80px}
+    h1{font-size:1.6rem;font-weight:900;margin-bottom:6px}
+    .badge{display:inline-block;padding:3px 10px;border-radius:6px;font-size:0.75rem;font-weight:700;background:#ecfdf5;color:#059669;margin-bottom:20px}
+    .mission{background:#fff;border:1px solid #e5e5e7;border-radius:12px;padding:24px;margin:20px 0}
+    .mission h3{color:#4f46e5;font-size:1rem;margin-bottom:10px}
+    .mission p,.mission li{color:#6b6b6e;font-size:0.92rem}
+    .mission ol{padding-left:20px;margin-top:8px}.mission li{margin-bottom:4px}
+    pre{background:#fff;border:1px solid #e5e5e7;border-radius:10px;padding:20px;margin:16px 0;overflow-x:auto;font-family:'Fira Code',monospace;font-size:0.85rem;color:#4338ca;line-height:1.7}
+    code{font-family:'Fira Code',monospace;background:#eef2ff;padding:2px 6px;border-radius:4px;font-size:0.88rem;color:#4f46e5}
+    .answer{display:none;margin-top:24px}
+    .answer-btn{background:#4f46e5;color:#fff;border:none;padding:10px 24px;border-radius:8px;cursor:pointer;font-size:0.92rem;font-family:'Noto Sans KR',sans-serif;font-weight:700}
+    hr{border:none;border-top:1px solid #e5e5e7;margin:32px 0}
+    #memo-app{background:#fff;border:1px solid #e5e5e7;border-radius:14px;padding:28px;margin:20px 0}
+    #memo-app h2{font-size:1.2rem;color:#1d1d1f;margin-bottom:16px}
+    .memo-input{display:flex;gap:10px;margin-bottom:16px}
+    .memo-input input{flex:1;background:#fafafa;border:1px solid #d1d5db;color:#1d1d1f;padding:12px 16px;border-radius:10px;font-size:0.95rem;font-family:'Noto Sans KR',sans-serif}
+    .memo-input input::placeholder{color:#aaa}
+    .memo-input button{background:#059669;color:#fff;border:none;padding:12px 20px;border-radius:10px;cursor:pointer;font-weight:700;font-size:0.95rem;font-family:'Noto Sans KR',sans-serif;white-space:nowrap}
+    .memo-input button:hover{background:#047857}
+    #memo-list{display:flex;flex-direction:column;gap:10px}
+    .memo-card{background:#fafafa;border:1px solid #ebebed;border-radius:10px;padding:16px;position:relative;animation:fadeUp 0.25s ease}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .memo-card .memo-text{color:#1d1d1f;font-size:0.92rem;margin-bottom:6px;word-break:break-all}
+    .memo-card .memo-time{color:#999;font-size:0.78rem;font-family:'Fira Code',monospace}
+    .memo-card .memo-del{position:absolute;top:12px;right:12px;background:none;border:none;color:#ccc;cursor:pointer;font-size:0.95rem;padding:2px 6px;border-radius:4px}
+    .memo-card .memo-del:hover{color:#ef4444;background:#fef2f2}
+    .empty-msg{color:#bbb;text-align:center;padding:24px;font-size:0.9rem}
+    .clear-all{background:#fef2f2;color:#ef4444;border:1px solid #fecaca;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:0.82rem;margin-top:16px;font-family:'Noto Sans KR',sans-serif}
+    .clear-all:hover{background:#fee2e2}
+    .count{color:#999;font-size:0.82rem;margin-top:12px}
+  </style>
+</head>
+<body>
+  <div class="top-bar"><a href="../index.html">← 목차로 돌아가기</a></div>
+  <div class="wrap">
+    <span class="badge">응용</span>
+    <h1>메모장 (localStorage 활용)</h1>
+    <div class="mission">
+      <h3>📝 미션</h3>
+      <p>localStorage를 사용하여 <b>새로고침해도 유지되는</b> 메모장을 만드세요.</p>
+      <ol>
+        <li>메모를 입력하고 "저장" 버튼 또는 Enter 키로 추가</li>
+        <li>각 메모에 작성 시간 표시</li>
+        <li>메모를 삭제할 수 있는 "✕" 버튼 구현</li>
+        <li>메모 배열을 <code>JSON.stringify()</code>로 변환하여 localStorage에 저장</li>
+        <li>페이지 로드 시 <code>JSON.parse()</code>로 복원하여 화면에 표시</li>
+        <li>"전체 삭제" 버튼으로 모든 메모 삭제</li>
+      </ol>
+    </div>
+    <div id="memo-app">
+      <h2>📝 My Memo</h2>
+      <div class="memo-input">
+        <input type="text" id="memoInput" placeholder="메모를 입력하세요...">
+        <button id="saveMemoBtn">저장</button>
+      </div>
+      <div id="memo-list"></div>
+      <div class="count" id="memoCount"></div>
+      <button class="clear-all" id="clearAllBtn">🗑 전체 삭제</button>
+    </div>
+    <script>
+      const STORAGE_KEY = "my_memos";
+
+      function loadMemos() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      }
+      function saveMemos(memos) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(memos));
+      }
+      function renderMemos() {
+        const memos = loadMemos();
+        const list = document.querySelector("#memo-list");
+        list.innerHTML = "";
+        if (memos.length === 0) {
+          list.innerHTML = '<div class="empty-msg">메모가 없습니다</div>';
+        }
+        memos.forEach(function(memo, index) {
+          // 1. memo-card div 생성
+          const cardTag = document.createElement("div");
+          cardTag.classList.add("memo-card");
+          // 2. memo-text p, memo-time span, 삭제 버튼 생성
+          const textTag = document.createElement("p");
+          textTag.classList.add("memo-text");
+          textTag.textContent = memo.text;
+
+          const spanTag = document.createElement("span");
+          spanTag.classList.add("memo-time");
+          spanTag.textContent = memo.time;
+
+          const deleteBtn = document.createElement("button");
+          deleteBtn.textContent = "✕";
+          // 3. 조립 & list에 추가
+          cardTag.appendChild(textTag);
+          cardTag.appendChild(spanTag);
+          cardTag.appendChild(deleteBtn);
+
+          list.appendChild(cardTag);
+        });
+        document.querySelector("#memoCount").textContent = "총 "+memos.length+"개의 메모";
+      }
+      function addMemo() {
+        const text = document.querySelector("#memoInput").value.trim();
+        if (!text) return;
+        const memos = loadMemos();
+        memos.unshift({ text: text, time: new Date().toLocaleString() });
+        saveMemos(memos);
+        renderMemos();
+        document.querySelector("#memoInput").value = "";
+      }
+      function deleteMemo(index) {
+        const memos = loadMemos();
+        memos.splice(index, 1);
+        saveMemos(memos);
+        renderMemos();
+      }
+      // 이벤트 등록 & 초기 렌더링
+      document.querySelector("#saveMemoBtn").addEventListener("click", addMemo);
+      document.querySelector("#memoInput").addEventListener("keyup", function(e) {
+        if (e.key === "Enter") addMemo();
+      });
+      document.querySelector("#clearAllBtn").addEventListener("click", function() {
+        localStorage.removeItem(STORAGE_KEY);
+        renderMemos();
+      });
+      renderMemos();
+    </script>
+    <hr>
+    <button class="answer-btn" onclick="document.getElementById('answer1').style.display='block'">정답 코드 보기</button>
+    <div class="answer" id="answer1">
+      <pre>function renderMemos() {
+  const memos = loadMemos();
+  const list = document.querySelector("#memo-list");
+  list.innerHTML = "";
+  if (memos.length === 0) {
+    list.innerHTML = '&lt;div class="empty-msg"&gt;메모가 없습니다&lt;/div&gt;';
+    document.querySelector("#memoCount").textContent = "";
+    return;
+  }
+  memos.forEach(function(memo, index) {
+    const card = document.createElement("div");
+    card.classList.add("memo-card");
+    const textP = document.createElement("p");
+    textP.classList.add("memo-text");
+    textP.textContent = memo.text;
+    const timeSpan = document.createElement("span");
+    timeSpan.classList.add("memo-time");
+    timeSpan.textContent = memo.time;
+    const delBtn = document.createElement("button");
+    delBtn.classList.add("memo-del");
+    delBtn.textContent = "✕";
+    delBtn.addEventListener("click", function() { deleteMemo(index); });
+    card.appendChild(textP);
+    card.appendChild(timeSpan);
+    card.appendChild(delBtn);
+    list.appendChild(card);
+  });
+  document.querySelector("#memoCount").textContent = "총 "+memos.length+"개의 메모";
+}</pre>
+    </div>
+
+</body>
+</html>

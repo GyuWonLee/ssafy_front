@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>button_input</title>
+    <link rel="stylesheet" href="./assets/style.css" />
+  </head>
+  <body>
+    <input type="text" placeholder="내용을 입력하세요" />
+    <button id="btn">클릭</button>
+    <h1></h1>
+    <script>
+      // 코드를 작성하시오.
+      document
+        .querySelector("input")
+        // 콜백함수의 인자로 event를 명시하지 않아도 이벤트 객체는 쓸 수 있음
+        .addEventListener("input", function (event) {
+          document.querySelector("h1").textContent = event.target.value;
+        }); // 직관적으로 하려면
+      // document.querySelector("button").addEventListener("click", function () {
+      //   document.querySelector("h1").classList.add("red");
+      // });
+
+      // 추가 심화 클릭을 눌렀을 때 검정색이면 빨갛게
+      // 빨간색이면 검정색으로 토글 기능 만들기
+      document.querySelector("button").addEventListener("click", function () {
+        document.querySelector("h1").classList.toggle("red");
+      });
+      // input
+    </script>
+  </body>
+</html>

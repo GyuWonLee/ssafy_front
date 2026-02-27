@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>퀴즈 2 — localStorage CRUD</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Fira+Code:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Noto Sans KR", sans-serif;
+        background: #f5f5f7;
+        color: #1d1d1f;
+        min-height: 100vh;
+        line-height: 1.75;
+      }
+      .top-bar {
+        padding: 16px 24px;
+        background: #fff;
+        border-bottom: 1px solid #e5e5e7;
+      }
+      .top-bar a {
+        color: #4f46e5;
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .wrap {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 48px 24px 80px;
+      }
+      h1 {
+        font-size: 1.6rem;
+        font-weight: 900;
+        margin-bottom: 6px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background: #fff7ed;
+        color: #ea580c;
+        margin-bottom: 20px;
+      }
+      .mission {
+        background: #fff;
+        border: 1px solid #e5e5e7;
+        border-radius: 12px;
+        padding: 24px;
+        margin: 20px 0;
+      }
+      .mission h3 {
+        color: #4f46e5;
+        font-size: 1rem;
+        margin-bottom: 10px;
+      }
+      .mission p,
+      .mission li {
+        color: #6b6b6e;
+        font-size: 0.92rem;
+      }
+      .mission ol {
+        padding-left: 20px;
+        margin-top: 8px;
+      }
+      .mission li {
+        margin-bottom: 4px;
+      }
+      pre {
+        background: #fff;
+        border: 1px solid #e5e5e7;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 16px 0;
+        overflow-x: auto;
+        font-family: "Fira Code", monospace;
+        font-size: 0.85rem;
+        color: #4338ca;
+        line-height: 1.7;
+      }
+      .answer {
+        display: none;
+        margin-top: 24px;
+      }
+      .answer-btn {
+        background: #4f46e5;
+        color: #fff;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.92rem;
+        font-family: "Noto Sans KR", sans-serif;
+        font-weight: 700;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid #e5e5e7;
+        margin: 32px 0;
+      }
+      #app {
+        background: #fff;
+        border: 1px solid #e5e5e7;
+        border-radius: 14px;
+        padding: 28px;
+        margin: 20px 0;
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+      .row input {
+        background: #fafafa;
+        border: 1px solid #d1d5db;
+        color: #1d1d1f;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-family: "Fira Code", monospace;
+        flex: 1;
+        min-width: 120px;
+      }
+      .row input::placeholder {
+        color: #aaa;
+      }
+      .btn {
+        padding: 10px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 0.85rem;
+        border: none;
+        font-family: "Noto Sans KR", sans-serif;
+      }
+      .btn:hover {
+        opacity: 0.85;
+      }
+      .btn-save {
+        background: #ecfdf5;
+        color: #059669;
+        border: 1px solid #a7f3d0;
+      }
+      .btn-load {
+        background: #eef2ff;
+        color: #4f46e5;
+        border: 1px solid #c7d2fe;
+      }
+      .btn-del {
+        background: #fef2f2;
+        color: #ef4444;
+        border: 1px solid #fecaca;
+      }
+      .btn-clear {
+        background: #fff7ed;
+        color: #ea580c;
+        border: 1px solid #fed7aa;
+      }
+      #result {
+        background: #fafafa;
+        border: 1px solid #e5e5e7;
+        border-radius: 8px;
+        padding: 14px;
+        margin-top: 16px;
+        font-family: "Fira Code", monospace;
+        font-size: 0.85rem;
+        min-height: 50px;
+        white-space: pre-wrap;
+        color: #6b6b6e;
+      }
+      .storage-view {
+        margin-top: 16px;
+      }
+      .storage-view h4 {
+        color: #059669;
+        font-size: 0.88rem;
+        margin-bottom: 8px;
+      }
+      #storage-contents {
+        background: #fafafa;
+        border: 1px solid #e5e5e7;
+        border-radius: 8px;
+        padding: 14px;
+        font-family: "Fira Code", monospace;
+        font-size: 0.82rem;
+        min-height: 40px;
+        color: #999;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar"><a href="../index.html">← 목차로 돌아가기</a></div>
+    <div class="wrap">
+      <span class="badge">퀴즈 2</span>
+      <h1>localStorage CRUD</h1>
+      <div class="mission">
+        <h3>📝 미션</h3>
+        <p>localStorage의 4가지 기본 메서드를 직접 사용해보세요.</p>
+        <ol>
+          <li><b>저장(Create)</b>: key-value를 입력하고 setItem으로 저장</li>
+          <li><b>읽기(Read)</b>: key를 입력하고 getItem으로 값 불러오기</li>
+          <li><b>삭제(Delete)</b>: key를 입력하고 removeItem으로 삭제</li>
+          <li><b>전체 삭제</b>: clear()로 모든 데이터 삭제</li>
+          <li><b>객체 저장</b>: JSON.stringify와 JSON.parse를 활용</li>
+        </ol>
+      </div>
+      <div id="app">
+        <div class="row">
+          <input type="text" id="keyInput" placeholder="key" />
+          <input type="text" id="valueInput" placeholder="value" />
+          <button class="btn btn-save" id="saveBtn">💾 저장</button>
+        </div>
+        <div class="row">
+          <input type="text" id="readKey" placeholder="불러올 key" />
+          <button class="btn btn-load" id="loadBtn">📖 읽기</button>
+          <button class="btn btn-del" id="delBtn">🗑 삭제</button>
+        </div>
+        <div class="row">
+          <button class="btn btn-clear" id="clearBtn">⚠ 전체 삭제</button>
+          <button class="btn btn-save" id="saveObjBtn">
+            📦 객체 저장 테스트
+          </button>
+          <button class="btn btn-load" id="loadObjBtn">📦 객체 불러오기</button>
+        </div>
+        <div id="result"></div>
+        <div class="storage-view">
+          <h4>📋 현재 localStorage 내용:</h4>
+          <div id="storage-contents"></div>
+        </div>
+      </div>
+
+      <script>
+        // 먼저 "저장" 기능 만들기..!
+        // "저장" 이라는 버튼을 눌렀을 때 이벤트 "처리"...!
+        const saveBtn = document.querySelector("#saveBtn");
+        saveBtn.addEventListener("click", function () {
+          // 키와 벨류 값 가져오기
+          const keyInput = document.querySelector("#keyInput");
+          const valueInput = document.querySelector("#valueInput");
+
+          const key = keyInput.value;
+          const value = valueInput.value;
+
+          localStorage.setItem(key, value); // 에러 발생하지 않음 둘다 문자열이라서
+        });
+
+        // "읽기" 라는 버튼을 눌렀을 때 이벤트 "처리"...!
+        const loadBtn = document.querySelector("#loadBtn");
+        loadBtn.addEventListener("click", function () {
+          const readKey = document.querySelector("#readKey");
+
+          const key = readKey.value;
+
+          const value = localStorage.getItem(key);
+          alert("가져온 값: " + value);
+        });
+
+        // "삭제" 기능
+        const deleteBtn = document.querySelector("#delBtn");
+        deleteBtn.addEventListener("click", function () {
+          const readKey = document.querySelector("#readKey");
+          const key = readKey.value;
+
+          localStorage.removeItem(key);
+        });
+      </script>
+
+      <hr />
+      <button
+        class="answer-btn"
+        onclick="document.getElementById('answer1').style.display = 'block'"
+      >
+        정답 코드 보기
+      </button>
+      <div class="answer" id="answer1">
+        <pre>
+// 저장
+saveBtn.addEventListener("click", function() {
+  const key = keyInput.value.trim();
+  const value = valueInput.value;
+  if (!key) { result.textContent = "❌ key를 입력하세요!"; return; }
+  localStorage.setItem(key, value);
+  result.textContent = "✅ 저장: " + key + " = " + value;
+  showStorage();
+});
+// 읽기
+loadBtn.addEventListener("click", function() {
+  const key = readKey.value.trim();
+  const value = localStorage.getItem(key);
+  result.textContent = value !== null
+    ? "📖 " + key + ": " + value
+    : "⚠ \"" + key + "\" 키가 존재하지 않습니다 (null)";
+});
+// 객체 저장
+saveObjBtn.addEventListener("click", function() {
+  const user = { name: "홍길동", age: 30, hobbies: ["코딩","독서"] };
+  localStorage.setItem("user", JSON.stringify(user));
+});
+// 객체 불러오기
+loadObjBtn.addEventListener("click", function() {
+  const raw = localStorage.getItem("user");
+  if (raw) {
+    const user = JSON.parse(raw);
+    result.textContent = "📦 이름: "+user.name+", 취미: "+user.hobbies.join(", ");
+  }
+});</pre
+        >
+      </div>
+    </div>
+    <script>
+      const result = document.querySelector("#result"),
+        sv = document.querySelector("#storage-contents");
+      function showStorage() {
+        let t = "";
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          t += k + ": " + localStorage.getItem(k) + "\n";
+        }
+        sv.textContent = t || "(비어있음)";
+      }
+      showStorage();
+      document.querySelector("#saveBtn").addEventListener("click", function () {
+        const k = document.querySelector("#keyInput").value.trim(),
+          v = document.querySelector("#valueInput").value;
+        if (!k) {
+          result.textContent = "❌ key를 입력하세요!";
+          result.style.color = "#ef4444";
+          return;
+        }
+        localStorage.setItem(k, v);
+        result.textContent = "✅ 저장 완료: " + k + " = " + v;
+        result.style.color = "#059669";
+        showStorage();
+      });
+      document.querySelector("#loadBtn").addEventListener("click", function () {
+        const k = document.querySelector("#readKey").value.trim(),
+          v = localStorage.getItem(k);
+        if (v !== null) {
+          result.textContent = "📖 " + k + ": " + v;
+          result.style.color = "#4f46e5";
+        } else {
+          result.textContent = '⚠ "' + k + '" 키가 존재하지 않습니다 (null)';
+          result.style.color = "#ea580c";
+        }
+      });
+      document.querySelector("#delBtn").addEventListener("click", function () {
+        const k = document.querySelector("#readKey").value.trim();
+        localStorage.removeItem(k);
+        result.textContent = '🗑 "' + k + '" 삭제 완료';
+        result.style.color = "#ef4444";
+        showStorage();
+      });
+      document
+        .querySelector("#clearBtn")
+        .addEventListener("click", function () {
+          localStorage.clear();
+          result.textContent = "⚠ 전체 삭제 완료!";
+          result.style.color = "#ea580c";
+          showStorage();
+        });
+      document
+        .querySelector("#saveObjBtn")
+        .addEventListener("click", function () {
+          localStorage.setItem(
+            "user",
+            JSON.stringify({
+              name: "홍길동",
+              age: 30,
+              hobbies: ["코딩", "독서"],
+            }),
+          );
+          result.textContent = "✅ 객체 저장 완료! (JSON.stringify 사용)";
+          result.style.color = "#059669";
+          showStorage();
+        });
+      document
+        .querySelector("#loadObjBtn")
+        .addEventListener("click", function () {
+          const r = localStorage.getItem("user");
+          if (r) {
+            const u = JSON.parse(r);
+            result.textContent =
+              "📦 이름: " +
+              u.name +
+              ", 나이: " +
+              u.age +
+              ", 취미: " +
+              u.hobbies.join(", ");
+            result.style.color = "#4f46e5";
+          } else {
+            result.textContent = "⚠ 저장된 user 객체가 없습니다.";
+            result.style.color = "#ea580c";
+          }
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>연습문제 04 - DOM 조작</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 0 20px;
+        background: #f8f9fa;
+        color: #333;
+      }
+      h1 {
+        color: #2c3e50;
+        border-bottom: 3px solid #9b59b6;
+        padding-bottom: 10px;
+      }
+      h2 {
+        color: #8e44ad;
+        margin-top: 30px;
+      }
+      .problem {
+        background: #fff;
+        border-left: 4px solid #9b59b6;
+        padding: 15px 20px;
+        margin: 15px 0;
+        border-radius: 0 8px 8px 0;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .hint {
+        background: #fff3cd;
+        border-left: 4px solid #ffc107;
+        padding: 10px 15px;
+        margin: 10px 0;
+        border-radius: 0 6px 6px 0;
+        font-size: 0.9em;
+      }
+      code {
+        background: #e9ecef;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.95em;
+      }
+      pre {
+        background: #2d2d2d;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+
+      /* 연습용 스타일 */
+      .practice-area {
+        border: 2px dashed #9b59b6;
+        padding: 20px;
+        margin: 15px 0;
+        border-radius: 8px;
+        background: #fdf6ff;
+      }
+      .highlight {
+        background-color: yellow;
+      }
+      .big-text {
+        font-size: 24px;
+      }
+      .red-text {
+        color: red;
+      }
+      .blue-bg {
+        background-color: lightblue;
+        padding: 5px;
+      }
+      .hidden-text {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>📝 연습문제 04 - DOM 조작</h1>
+
+    <!-- ========== 문제 1 ========== -->
+    <h2>문제 1: 요소 선택하기</h2>
+    <div class="problem">
+      <p>아래 영역에서 요소들을 <strong>선택</strong>하여 콘솔에 출력하세요.</p>
+      <ol>
+        <li>
+          <code>querySelector</code>로 id가 <code>title</code>인 요소를 선택
+        </li>
+        <li>
+          <code>querySelectorAll</code>로 class가 <code>item</code>인 모든
+          요소를 선택
+        </li>
+        <li>
+          <code>querySelector</code>로 <code>ul > li</code> 중 첫 번째 요소를
+          선택
+        </li>
+      </ol>
+    </div>
+    <div class="practice-area">
+      <h3 id="title">제목입니다</h3>
+      <p class="item">항목 1</p>
+      <p class="item">항목 2</p>
+      <p class="item">항목 3</p>
+      <ul id="myList">
+        <li>리스트 A</li>
+        <li>리스트 B</li>
+        <li>리스트 C</li>
+      </ul>
+      <!-- ========== 문제 1 ========== -->
+      <script>
+        // HTML 상에서의 요소를 선택하고자 한다면...??
+        // document.querySelector("CSS선택자"); -> 가장 첫번째 요소를 선택
+        // document.querySelectorAll("CSS선택자"); -> 모든 요소를 선택
+        const titleTag = document.querySelector("#title");
+        const itemTags = document.querySelectorAll(".item");
+        const liTag = document.querySelector("ul > li");
+
+        console.log(titleTag);
+        console.log(itemTags);
+        console.log(liTag);
+      </script>
+    </div>
+
+    <!-- ========== 문제 2 ========== -->
+    <h2>문제 2: 텍스트 변경하기</h2>
+    <div class="problem">
+      <p>아래 요소들의 텍스트를 변경하세요.</p>
+      <ol>
+        <li>
+          <code>#change-me</code>의 텍스트를 <code>"변경 완료!"</code>로
+          바꾸세요. (textContent 사용)
+        </li>
+        <li>
+          <code>#html-me</code>의 내용을
+          <code>"&lt;strong&gt;굵은 글씨&lt;/strong&gt;로 변경!"</code>으로
+          바꾸세요. (innerHTML 사용)
+        </li>
+      </ol>
+    </div>
+    <div class="practice-area">
+      <p id="change-me">이 텍스트를 바꿔주세요</p>
+      <p id="html-me">이 텍스트를 HTML로 바꿔주세요</p>
+    </div>
+
+    <!-- ========== 문제 2 정답 ========== -->
+    <script>
+      // HTML 요소를 조작...! 1선택 -> 2조작
+      const changeMeTag = document.querySelector("#change-me");
+      const htmlMeTag = document.querySelector("#html-me");
+
+      changMeTag.textContent = "변경완료!";
+      htmlMeTag.innerHTML = "<strong>굵은 글씨</strong>로 변경!";
+    </script>
+
+    <!-- ========== 문제 3 ========== -->
+    <h2>문제 3: 속성(attribute) 변경하기</h2>
+    <div class="problem">
+      <ol>
+        <li>
+          <code>#myLink</code>의 <code>href</code> 속성을
+          <code>getAttribute</code>로 가져와서 콘솔에 출력하세요.
+        </li>
+        <li>
+          <code>#myLink</code>의 <code>href</code>를
+          <code>"https://www.naver.com"</code>으로 변경하세요. (setAttribute
+          사용)
+        </li>
+        <li>
+          <code>#myImage</code>의 <code>alt</code> 속성을
+          <code>"귀여운 고양이"</code>로 변경하세요.
+        </li>
+      </ol>
+    </div>
+    <div class="practice-area">
+      <a id="myLink" href="https://www.google.com">링크 바로가기</a><br />
+      <img
+        id="myImage"
+        src="https://placekitten.com/200/150"
+        alt="고양이 사진"
+        style="margin-top: 10px; border-radius: 8px"
+      />
+    </div>
+
+    <!-- ========== 문제 3 정답 ========== -->
+    <script>
+      const myLinkTag = document.querySelector("#myLink");
+
+      // console.log("href 속성값", myLinkTag.href); // 직접 쓰는 것은 권장하지 않음
+      // 속성의 값을 가져올 때에는 getAttribute 메서드를 통해서 가져오고...!
+      console.log("href 속성값", myLinkTag.getAttribute("href")); // getAttribute 간접적으로 get /set 가져오는걸 권장
+
+      // 속성의 값을 수정할 때에는 setAttribute 메서드를 통해서 작성을 수행...!
+      myLinkTag.setAttribute("href", "https://www.naver.com");
+
+      const myImageTag = document.querySelector("#myImage");
+      myImageTag.setAttribute("alt", "귀여운 고양이");
+    </script>
+
+    <!-- ========== 문제 4 ========== -->
+    <h2>문제 4: 클래스(classList) 조작하기</h2>
+    <div class="problem">
+      <ol>
+        <li>
+          <code>#box1</code>에 <code>highlight</code> 클래스를
+          <strong>추가</strong>하세요.
+        </li>
+        <li>
+          <code>#box2</code>에서 <code>red-text</code> 클래스를
+          <strong>제거</strong>하세요.
+        </li>
+        <li>
+          <code>#box3</code>에 <code>blue-bg</code> 클래스를
+          <strong>토글</strong>하세요.
+        </li>
+        <li>
+          <code>#box1</code>에 <code>highlight</code> 클래스가 있는지
+          <strong>확인</strong>하고 결과를 콘솔에 출력하세요.
+        </li>
+      </ol>
+    </div>
+    <div class="practice-area">
+      <p id="box1">박스 1: highlight 클래스를 추가해주세요</p>
+      <p id="box2" class="red-text">박스 2: red-text 클래스를 제거해주세요</p>
+      <p id="box3">박스 3: blue-bg 클래스를 토글해주세요</p>
+    </div>
+
+    <!-- ========== 문제 4 정답 ========== -->
+    <script>
+      const box1Tag = document.querySelector("#box1");
+      box1Tag.setAttribute("class", "g e f");
+      // console.log(box1Tag.classList);
+      // classList 속성에다가도 클래스의 속성을 조작할 수 있는 메서드...!
+      // Tag.classList.add("클래스명1"); - 클래스 추가
+      // Tag.classList.remove("클래스명1"); - 클래스 삭제
+      // Tag.classList.toggle("클래스명1"); - 클래스 on / off
+      box1Tag.classList.add("highlight");
+
+      const box2Tag = document.querySelector("#box2");
+      box2Tag.classList.remove("red-text");
+      const box3Tag = document.querySelector("#box3");
+      box2Tag.classList.toggle("blue-bg");
+
+      if (box1Tag.classList.contains("highlight")) {
+        console.log("box1에 highlight 클래스가 있음!");
+      }
+    </script>
+    <!-- ========== 문제 5 ========== -->
+    <h2>문제 5: 스타일(style) 변경하기</h2>
+    <div class="problem">
+      <p>아래 박스의 스타일을 JavaScript로 변경하세요.</p>
+      <ol>
+        <li>배경색을 <code>"coral"</code>로 변경</li>
+        <li>글자색을 <code>"white"</code>로 변경</li>
+        <li>패딩을 <code>"20px"</code>로 변경</li>
+        <li>테두리 둥글기를 <code>"12px"</code>로 변경</li>
+        <li>폰트 크기를 <code>"18px"</code>로 변경</li>
+      </ol>
+      <div class="hint">
+        💡 힌트: CSS의 kebab-case(background-color)를 JS에서는
+        camelCase(backgroundColor)로 작성합니다.
+      </div>
+    </div>
+    <div class="practice-area">
+      <div id="styleBox" style="padding: 10px; border: 1px solid #ccc">
+        이 박스의 스타일을 바꿔주세요!
+      </div>
+    </div>
+
+    <!-- ========== 문제 5 정답 ========== -->
+    <script>
+      const styleBoxTag = document.querySelector("#styleBox");
+      styleBoxTag.style.backgroundColor = "coral";
+      styleBoxTag.style.color = "white";
+      styleBoxTag.style.padding = "20px";
+      styleBoxTag.style.borderRadius = "12px";
+      styleBoxTag.style.fontSize = "18px";
+    </script>
+
+    <!-- ========== 문제 6 ========== -->
+    <h2>문제 6: 부모/자식 노드 탐색</h2>
+    <div class="problem">
+      <ol>
+        <li>
+          <code>#child-item</code>의 <strong>부모 노드</strong>를 콘솔에
+          출력하세요.
+        </li>
+        <li>
+          <code>#parent-list</code>의
+          <strong>자식 노드 목록</strong>(childNodes)을 콘솔에 출력하세요.
+        </li>
+        <li>
+          <code>#parent-list</code>의
+          <strong>첫 번째 자식</strong>(firstChild)을 콘솔에 출력하세요.
+        </li>
+      </ol>
+    </div>
+    <div class="practice-area">
+      <ul id="parent-list">
+        <li>첫 번째</li>
+        <li id="child-item">두 번째 (기준)</li>
+        <li>세 번째</li>
+      </ul>
+    </div>
+
+    <!-- ========== 문제 6 정답 ========== -->
+    <script>
+      const childItemTag = document.querySelector("#child-item");
+      console.log("부모 노드", childItemTag.parentNode);
+
+      const ParentItemTag = document.querySelector("#parent-list");
+      console.log("자식 노드", ParentItemTag.childNodes);
+      console.log("첫번째 자식", ParentItemTag.firstChild);
+    </script>
+
+    <!-- ========== 문제 7 ========== -->
+    <h2>문제 7: 종합 문제</h2>
+    <div class="problem">
+      <p>
+        <code>querySelectorAll</code>로 <code>.card</code> 클래스를 가진 모든
+        요소를 선택하고,
+      </p>
+      <p><code>forEach</code>를 사용하여 각 카드의:</p>
+      <ol>
+        <li>배경색을 <code>"#e8f5e9"</code>로 변경</li>
+        <li>테두리를 <code>"2px solid #4caf50"</code>로 변경</li>
+        <li>텍스트 앞에 <code>"✅ "</code>를 추가</li>
+      </ol>
+    </div>
+    <div class="practice-area">
+      <div class="card" style="padding: 10px; margin: 5px 0">카드 1</div>
+      <div class="card" style="padding: 10px; margin: 5px 0">카드 2</div>
+      <div class="card" style="padding: 10px; margin: 5px 0">카드 3</div>
+    </div>
+
+    <script>
+      console.log("=== 연습문제 04: DOM 조작 ===");
+      console.log("각 문제를 이 script 태그 안에서 풀어보세요!");
+      console.log("============================");
+
+      const cardTags = document.querySelectorAll(".card");
+      caradTags.forEach((card) => {
+        card.style.backgroundColor = "#e8f5e9";
+        card.style.border = "2px solid #4caf50";
+        card.textContent = "✅" + card.textContent;
+      });
+    </script>
+  </body>
+</html>

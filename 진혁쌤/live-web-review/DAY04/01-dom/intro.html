@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>개념 — DOM 요소 생성 & 삽입</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Fira+Code:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Noto Sans KR", sans-serif;
+        background: #f5f5f7;
+        color: #1d1d1f;
+        min-height: 100vh;
+        line-height: 1.75;
+      }
+      .top-bar {
+        padding: 16px 24px;
+        background: #fff;
+        border-bottom: 1px solid #e5e5e7;
+      }
+      .top-bar a {
+        color: #4f46e5;
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .top-bar a:hover {
+        text-decoration: underline;
+      }
+      .wrap {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 48px 24px 80px;
+      }
+      h1 {
+        font-size: 2rem;
+        font-weight: 900;
+        color: #1d1d1f;
+        margin-bottom: 8px;
+      }
+      .subtitle {
+        color: #4f46e5;
+        font-size: 1rem;
+        margin-bottom: 40px;
+      }
+      h2 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #4f46e5;
+        margin: 36px 0 12px;
+        padding-left: 14px;
+        border-left: 3px solid #4f46e5;
+      }
+      p {
+        margin-bottom: 14px;
+        color: #6b6b6e;
+      }
+      pre {
+        background: #fff;
+        border: 1px solid #e5e5e7;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 16px 0 24px;
+        overflow-x: auto;
+        font-family: "Fira Code", monospace;
+        font-size: 0.88rem;
+        color: #4338ca;
+        line-height: 1.7;
+      }
+      code {
+        font-family: "Fira Code", monospace;
+        background: #eef2ff;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.88rem;
+        color: #4f46e5;
+      }
+      .tip {
+        background: #eef2ff;
+        border-left: 3px solid #4f46e5;
+        padding: 16px 20px;
+        border-radius: 0 8px 8px 0;
+        margin: 20px 0;
+        color: #3730a3;
+        font-size: 0.92rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0 24px;
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid #e5e5e7;
+      }
+      th,
+      td {
+        padding: 10px 14px;
+        text-align: left;
+        border-bottom: 1px solid #f0f0f2;
+        font-size: 0.9rem;
+      }
+      th {
+        color: #4f46e5;
+        font-weight: 700;
+        background: #fafafa;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar"><a href="../index.html">← 목차로 돌아가기</a></div>
+    <div class="wrap">
+      <h1>DOM 요소 생성 & 삽입</h1>
+      <p class="subtitle">JavaScript로 HTML 요소를 만들고 원하는 위치에 넣기</p>
+      <h2>1. 요소 생성 — createElement</h2>
+      <p>
+        <code>document.createElement(태그명)</code>을 사용하면 메모리에 새로운
+        HTML 요소를 만들 수 있습니다. 아직 화면에는 보이지 않고, DOM 트리에
+        삽입해야 비로소 렌더링됩니다.
+      </p>
+      <pre>
+// &lt;li&gt; 요소를 생성
+const liTag = document.createElement("li");
+liTag.textContent = "새 항목";
+liTag.classList.add("item");</pre
+      >
+
+      <script>
+        h1Tag = document.querySelector("hi");
+        liTag = document.createElement("li");
+        liTag.textContent = "아이템추가";
+        liTag.innerHTML += `<li>` + userInput + `</li>`
+        // const userInput = "<script>alert('XSS 공격!')</script>"
+        <!-- Content Security policy CSP 위반하는 것  -->
+
+      
+
+      </script>
+      <h2>2. 요소 삽입 메서드 비교</h2>
+      <table>
+        <tr>
+          <th>메서드</th>
+          <th>설명</th>
+        </tr>
+        <tr>
+          <td><code>appendChild(node)</code></td>
+          <td>부모의 <b>마지막 자식</b>으로 추가</td>
+        </tr>
+        <tr>
+          <td><code>prepend(node)</code></td>
+          <td>부모의 <b>첫 번째 자식</b>으로 추가</td>
+        </tr>
+        <tr>
+          <td><code>append(node)</code></td>
+          <td>appendChild와 유사, 문자열도 가능</td>
+        </tr>
+        <tr>
+          <td><code>before(node)</code></td>
+          <td>대상 요소 <b>앞</b>에 삽입</td>
+        </tr>
+        <tr>
+          <td><code>after(node)</code></td>
+          <td>대상 요소 <b>뒤</b>에 삽입</td>
+        </tr>
+        <tr>
+          <td><code>insertBefore(new, ref)</code></td>
+          <td>부모에서 ref 앞에 new를 삽입</td>
+        </tr>
+      </table>
+      <pre>
+const ulTag = document.querySelector("ul");
+const newLi = document.createElement("li");
+newLi.textContent = "맨 뒤에 추가";
+ulTag.appendChild(newLi);
+
+const firstLi = document.createElement("li");
+firstLi.textContent = "맨 앞에 추가";
+ulTag.prepend(firstLi);</pre
+      >
+      <h2>3. 요소 제거</h2>
+      <p>
+        <code>node.remove()</code>를 사용하면 해당 요소를 DOM에서 제거할 수
+        있습니다.
+      </p>
+      <pre>
+const item = document.querySelector(".item");
+item.remove();</pre
+      >
+      <h2>4. 복제 — cloneNode</h2>
+      <p>
+        <code>node.cloneNode(true)</code>는 해당 요소와 하위 자식까지 모두
+        복제합니다. <code>false</code>이면 해당 요소만 복제합니다.
+      </p>
+      <div class="tip">
+        💡 <b>핵심 흐름</b>: <code>createElement</code>로 생성 → 내용·속성 설정
+        → <code>appendChild / prepend / insertBefore</code> 등으로 삽입!
+      </div>
+    </div>
+  </body>
+</html>

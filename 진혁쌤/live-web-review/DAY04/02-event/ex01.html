@@ -1,0 +1,27 @@
+<!-- 이벤트 버블링 : 이벤트가 발생한 요소에서 최상위 요소가 전파되는 현상 -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div>
+      <form action="">
+        <label for=""></label>
+        <input type="text" />
+        <button>버튼</button>
+      </form>
+    </div>
+    <script>
+      const allTags = document.querySelectorAll("*");
+      allTags.forEach(function (element) {
+        element.addEventListener("click", function () {
+          alert(element.tagName + "이 클릭되었음!");
+        });
+      });
+    </script>
+  </body>
+</html>

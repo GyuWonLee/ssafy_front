@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <div id="todo"></div>
+
+    <script>
+      const URL = "https://jsonplaceholder.typicode.com/todos/1";
+
+      // 1. XMLHttpRequest 객체 생성
+      const xhr = new XMLHttpRequest();
+
+      // 2. 준비(초기화) : open() 메서드 활용
+      xhr.open("GET", URL);
+
+      // 3. 응답이 왔을 때 동작할 함수를 지정하자
+      xhr.onreadystatechange = function () {
+        // readyState란 요청의 현재 상태를 나타내는 속성이다.
+        // satus란 HTTP 응답 상태 코드를 나타내는 속성이다.
+        // readyState가 4이고, status가 200이면 성공적으로 응답이 온 것
+        // readyState 4 : 요청이 완료된 상태
+        // status 200 : 요청이 성공적으로 처리된 상태
+        if (xhr.readyState === 4)
+          if (xhr.status === 200) {
+            console.log(xhr.response);
+            // 넘어온 데이터는 문자열이다.
+            const todo = JSON.parse(xhr.response);
+            console.log(todo);
+            document.getElementById("todo").textContent = todo.title;
+          }
+      };
+
+      // 4. 요청을 보낸다.
+      xhr.send();
+
+      // 비동기의 특성으로 인해, 응답이 오기 전에 다음 코드가 먼저 실행된다.
+
+      console.log(xhr);
+      console.log(xhr.response);
+    </script>
+  </body>
+</html>

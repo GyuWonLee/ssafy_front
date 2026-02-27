@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const dog = {
+        name: "멍멍이",
+        bark: function () {
+          console.log(this.name + "가 짖습니다!");
+        },
+        barkArrow: () => {
+          console.log(this.name + "가 짖습니다!");
+        },
+      };
+
+      dog.bark(); // 결과는? 멍멍이가 짖습니다
+      // 함수표현식이라서 자기자신의 this를 가질 수 있고,
+      // 호출하게 되는 대상이 dog라는 객체이기 때문이다.
+      // this는 dog라는 객체가 된다.
+
+      dog.barkArrow(); // 결과는? 가 짖습니다
+      // 화살표함수 자기자신의 this를 가질 수 없음
+      // bark이든 뭐든 간에 주체가 없는 객체라 window 전역 객체가 된다.
+
+      const barkFunc = dog.bark;
+      barkFunc(); // 결과는? 가 짖습니다
+      // 함수표현식을 가져간 다음 호출하게 된 대상이 없어서
+      // 이러면 전역객체인 window가 된당
+    </script>
+  </body>
+</html>

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>퀴즈 2 — 이벤트 버블링 탐험</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Fira+Code:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Noto Sans KR", sans-serif;
+        background: #f5f5f7;
+        color: #1d1d1f;
+        min-height: 100vh;
+        line-height: 1.75;
+      }
+      .top-bar {
+        padding: 16px 24px;
+        background: #fff;
+        border-bottom: 1px solid #e5e5e7;
+      }
+      .top-bar a {
+        color: #4f46e5;
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .wrap {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 48px 24px 80px;
+      }
+      h1 {
+        font-size: 1.6rem;
+        font-weight: 900;
+        margin-bottom: 6px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background: #fff7ed;
+        color: #ea580c;
+        margin-bottom: 20px;
+      }
+      .mission {
+        background: #fff;
+        border: 1px solid #e5e5e7;
+        border-radius: 12px;
+        padding: 24px;
+        margin: 20px 0;
+      }
+      .mission h3 {
+        color: #4f46e5;
+        font-size: 1rem;
+        margin-bottom: 10px;
+      }
+      .mission p,
+      .mission li {
+        color: #6b6b6e;
+        font-size: 0.92rem;
+      }
+      .mission ol {
+        padding-left: 20px;
+        margin-top: 8px;
+      }
+      .mission li {
+        margin-bottom: 4px;
+      }
+      pre {
+        background: #fff;
+        border: 1px solid #e5e5e7;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 16px 0;
+        overflow-x: auto;
+        font-family: "Fira Code", monospace;
+        font-size: 0.85rem;
+        color: #4338ca;
+        line-height: 1.7;
+      }
+      code {
+        font-family: "Fira Code", monospace;
+        background: #eef2ff;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.88rem;
+        color: #4f46e5;
+      }
+      .answer {
+        display: none;
+        margin-top: 24px;
+      }
+      .answer-btn {
+        background: #4f46e5;
+        color: #fff;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.92rem;
+        font-family: "Noto Sans KR", sans-serif;
+        font-weight: 700;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid #e5e5e7;
+        margin: 32px 0;
+      }
+      #bubble-area {
+        background: #fff;
+        border: 1px solid #e5e5e7;
+        border-radius: 12px;
+        padding: 24px;
+        margin: 20px 0;
+      }
+      #grandparent {
+        background: #fef2f2;
+        border: 2px solid #fecaca;
+        border-radius: 14px;
+        padding: 20px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+      #parent {
+        background: #fff7ed;
+        border: 2px solid #fed7aa;
+        border-radius: 12px;
+        padding: 20px;
+        margin-top: 12px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+      #child {
+        background: #ecfdf5;
+        border: 2px solid #a7f3d0;
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin-top: 12px;
+        cursor: pointer;
+        text-align: center;
+        font-weight: 700;
+        color: #059669;
+        transition: background 0.3s;
+      }
+      .label {
+        font-size: 0.8rem;
+        color: #999;
+        margin-bottom: 4px;
+      }
+      #log {
+        background: #fafafa;
+        border: 1px solid #e5e5e7;
+        border-radius: 10px;
+        padding: 16px;
+        margin-top: 16px;
+        font-family: "Fira Code", monospace;
+        font-size: 0.82rem;
+        min-height: 80px;
+        max-height: 200px;
+        overflow-y: auto;
+        color: #999;
+      }
+      .entry {
+        padding: 3px 0;
+      }
+      .log-red {
+        color: #ef4444;
+      }
+      .log-yellow {
+        color: #ea580c;
+      }
+      .log-green {
+        color: #059669;
+      }
+      .clear-log {
+        background: #f5f5f7;
+        border: 1px solid #e5e5e7;
+        color: #6b6b6e;
+        padding: 6px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.8rem;
+        margin-top: 8px;
+        font-family: "Noto Sans KR", sans-serif;
+      }
+      .quiz-q {
+        background: #faf5ff;
+        border: 1px solid #e9d5ff;
+        border-radius: 10px;
+        padding: 18px;
+        margin: 20px 0;
+        color: #7c3aed;
+        font-size: 0.92rem;
+      }
+      .quiz-q b {
+        color: #1d1d1f;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar"><a href="../index.html">← 목차로 돌아가기</a></div>
+    <div class="wrap">
+      <span class="badge">퀴즈 2</span>
+      <h1>이벤트 버블링 탐험</h1>
+      <div class="mission">
+        <h3>📝 미션</h3>
+        <p>
+          세 개의 중첩된 요소가 있습니다. 각 요소에 클릭 이벤트 핸들러를
+          등록하고 버블링 현상을 관찰하세요.
+        </p>
+        <ol>
+          <li>
+            <b>#grandparent, #parent, #child</b> 각각에 클릭 이벤트를 등록
+          </li>
+          <li>
+            클릭 시 <code>event.target.id</code>와
+            <code>event.currentTarget.id</code>를 로그에 표시
+          </li>
+          <li>
+            <b>#child</b>에 <code>stopPropagation()</code>을 적용한 버전도
+            테스트
+          </li>
+        </ol>
+      </div>
+      <div id="bubble-area">
+        <div id="grandparent">
+          <div class="label">🔴 #grandparent</div>
+          <div id="parent">
+            <div class="label">🟡 #parent</div>
+            <div id="child">🟢 #child — 여기를 클릭!</div>
+          </div>
+        </div>
+        <div id="log"></div>
+        <button class="clear-log" id="clearBtn">로그 지우기</button>
+        <label
+          style="
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: 12px;
+            color: #999;
+            font-size: 0.82rem;
+            cursor: pointer;
+          "
+        >
+          <input type="checkbox" id="stopPropToggle" /> child에서
+          stopPropagation 적용
+        </label>
+      </div>
+      <div class="quiz-q">
+        <b>🤔 생각해보기:</b> #child를 클릭했을 때 로그에 어떤 순서로
+        기록될까요? stopPropagation을 체크하면 어떻게 달라질까요?
+      </div>
+      <hr />
+      <button
+        class="answer-btn"
+        onclick="document.getElementById('answer1').style.display = 'block'"
+      >
+        해설 보기
+      </button>
+      <div class="answer" id="answer1">
+        <pre>
+/* stopPropagation OFF */
+// 1. [child]       target: child, currentTarget: child
+// 2. [parent]      target: child, currentTarget: parent   ← 버블링
+// 3. [grandparent] target: child, currentTarget: grandparent
+
+/* stopPropagation ON */ : 부모에게 이벤트 전달 되지 않음
+// 1. [child] target: child, currentTarget: child
+// ⛔ 여기서 중단!</pre
+        >
+      </div>
+    </div>
+    <script>
+      const log = document.querySelector("#log");
+      function addLog(msg, cls) {
+        const e = document.createElement("div");
+        e.classList.add("entry", cls);
+        e.textContent = msg;
+        log.prepend(e);
+      }
+      document
+        .querySelector("#grandparent")
+        .addEventListener("click", function (ev) {
+          this.style.background = "#fecaca";
+          setTimeout(() => (this.style.background = ""), 400);
+          addLog(
+            "[grandparent] target: " +
+              ev.target.id +
+              ", currentTarget: " +
+              ev.currentTarget.id,
+            "log-red",
+          );
+        });
+      document
+        .querySelector("#parent")
+        .addEventListener("click", function (ev) {
+          this.style.background = "#fed7aa";
+          setTimeout(() => (this.style.background = ""), 400);
+          addLog(
+            "[parent] target: " +
+              ev.target.id +
+              ", currentTarget: " +
+              ev.currentTarget.id,
+            "log-yellow",
+          );
+        });
+      document.querySelector("#child").addEventListener("click", function (ev) {
+        this.style.background = "#a7f3d0";
+        setTimeout(() => (this.style.background = ""), 400);
+        addLog(
+          "[child] target: " +
+            ev.target.id +
+            ", currentTarget: " +
+            ev.currentTarget.id,
+          "log-green",
+        );
+        if (document.querySelector("#stopPropToggle").checked) {
+          ev.stopPropagation();
+          addLog(
+            "⛔ stopPropagation() 호출! 버블링 중단! -> 버블링 현상 막을 수 있다.",
+            "log-green",
+          );
+        }
+      });
+      document
+        .querySelector("#clearBtn")
+        .addEventListener("click", function () {
+          log.innerHTML = "";
+        });
+    </script>
+  </body>
+</html>

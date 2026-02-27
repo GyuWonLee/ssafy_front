@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>퀴즈 3 — preventDefault 실습</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Fira+Code:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Noto Sans KR", sans-serif;
+        background: #f5f5f7;
+        color: #1d1d1f;
+        min-height: 100vh;
+        line-height: 1.75;
+      }
+      .top-bar {
+        padding: 16px 24px;
+        background: #fff;
+        border-bottom: 1px solid #e5e5e7;
+      }
+      .top-bar a {
+        color: #4f46e5;
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .wrap {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 48px 24px 80px;
+      }
+      h1 {
+        font-size: 1.6rem;
+        font-weight: 900;
+        margin-bottom: 6px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background: #fff7ed;
+        color: #ea580c;
+        margin-bottom: 20px;
+      }
+      .mission {
+        background: #fff;
+        border: 1px solid #e5e5e7;
+        border-radius: 12px;
+        padding: 24px;
+        margin: 20px 0;
+      }
+      .mission h3 {
+        color: #4f46e5;
+        font-size: 1rem;
+        margin-bottom: 10px;
+      }
+      .mission p,
+      .mission li {
+        color: #6b6b6e;
+        font-size: 0.92rem;
+      }
+      pre {
+        background: #fff;
+        border: 1px solid #e5e5e7;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 16px 0;
+        overflow-x: auto;
+        font-family: "Fira Code", monospace;
+        font-size: 0.85rem;
+        color: #4338ca;
+        line-height: 1.7;
+      }
+      code {
+        font-family: "Fira Code", monospace;
+        background: #eef2ff;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.88rem;
+        color: #4f46e5;
+      }
+      .hint-btn {
+        background: #fff;
+        border: 1px solid #e5e5e7;
+        color: #4f46e5;
+        padding: 8px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.88rem;
+        margin: 12px 8px 0 0;
+        font-family: "Noto Sans KR", sans-serif;
+      }
+      .hint-btn:hover {
+        background: #eef2ff;
+      }
+      .hint {
+        display: none;
+        background: #eef2ff;
+        border-left: 3px solid #4f46e5;
+        padding: 16px 20px;
+        border-radius: 0 8px 8px 0;
+        margin-top: 16px;
+        color: #3730a3;
+        font-size: 0.9rem;
+      }
+      .answer {
+        display: none;
+        margin-top: 24px;
+      }
+      .answer-btn {
+        background: #4f46e5;
+        color: #fff;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.92rem;
+        font-family: "Noto Sans KR", sans-serif;
+        font-weight: 700;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid #e5e5e7;
+        margin: 32px 0;
+      }
+      #practice-area {
+        background: #fff;
+        border: 1px solid #e5e5e7;
+        border-radius: 12px;
+        padding: 24px;
+        margin: 20px 0;
+      }
+      .demo-section {
+        margin: 16px 0;
+        padding: 18px;
+        background: #fafafa;
+        border-radius: 10px;
+      }
+      .demo-section h4 {
+        color: #4f46e5;
+        font-size: 0.95rem;
+        margin-bottom: 10px;
+      }
+      .demo-link {
+        color: #4f46e5;
+        font-size: 1rem;
+        text-decoration: underline;
+      }
+      .demo-form label {
+        color: #6b6b6e;
+        font-size: 0.88rem;
+        display: block;
+        margin-bottom: 6px;
+      }
+      .demo-form input {
+        background: #fff;
+        border: 1px solid #d1d5db;
+        color: #1d1d1f;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        width: 200px;
+        font-family: "Noto Sans KR", sans-serif;
+      }
+      .demo-form button {
+        background: #eef2ff;
+        color: #4f46e5;
+        border: 1px solid #c7d2fe;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.88rem;
+        margin-top: 8px;
+        font-family: "Noto Sans KR", sans-serif;
+      }
+      #result-msg {
+        margin-top: 12px;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 0.88rem;
+        display: none;
+      }
+      .success {
+        background: #ecfdf5;
+        color: #059669;
+        display: block !important;
+      }
+      .error {
+        background: #fef2f2;
+        color: #ef4444;
+        display: block !important;
+      }
+      .checkbox-area {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #999;
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar"><a href="../index.html">← 목차로 돌아가기</a></div>
+    <div class="wrap">
+      <span class="badge">퀴즈 3</span>
+      <h1>preventDefault 실습</h1>
+      <div class="mission">
+        <h3>📝 미션 A — 링크 이동 막기</h3>
+        <p>
+          아래 링크를 클릭해도 페이지가 이동하지 않도록
+          <code>preventDefault()</code>를 사용하세요.
+        </p>
+      </div>
+      <div id="practice-area">
+        <div class="demo-section">
+          <h4>미션 A: 링크 이동 차단</h4>
+          <a href="https://www.google.com" class="demo-link" id="blockedLink"
+            >Google로 이동하기 (클릭해보세요)</a
+          >
+          <div class="checkbox-area">
+            <input type="checkbox" id="toggleBlock" checked /><label
+              for="toggleBlock"
+              >preventDefault 적용</label
+            >
+          </div>
+        </div>
+        <div class="demo-section">
+          <h4>미션 B: 폼 제출 시 유효성 검사</h4>
+          <p style="color: #999; font-size: 0.85rem; margin-bottom: 10px">
+            이름이 비어있으면 제출을 막고, 입력되어 있으면 성공 메시지를
+            표시하세요.
+          </p>
+          <div class="demo-form">
+            <label>이름:</label>
+            <input
+              type="text"
+              id="nameField"
+              placeholder="이름을 입력하세요"
+            /><br />
+            <button id="submitBtn">제출하기</button>
+          </div>
+          <div id="result-msg"></div>
+        </div>
+      </div>
+      <script>
+        // 미션 A
+        const link = document.querySelector("#blockedLink");
+        link.addEventListener("click", function (event) {
+          const toggleBlock = document.querySelector("#toggleBlock");
+          if (toggleBlockTag.checked) {
+            // 체크박스가 체크되면 preventDefault 호출 + alert
+            event.preventDefault();
+          }
+        });
+
+        // 미션 B
+        document
+          .querySelector("#submitBtn")
+          .addEventListener("click", function (event) {
+            const name = document.querySelector("#nameField").value.trim();
+            if (!name) {
+              event.preventDefault(); // 기본동작 막기 (페이지 이동 -> 서버 데이터 전달)
+              /* 에러 메시지 */
+              alert("입력을 아무것도 하지 않으셨어요 ㅠㅠ");
+            } else {
+              /* 성공 메시지 */
+              alert("성공! 입력값 : " + name);
+            }
+          });
+      </script>
+      <button
+        class="hint-btn"
+        onclick="document.getElementById('hint1').style.display = 'block'"
+      >
+        💡 힌트 보기
+      </button>
+      <div class="hint" id="hint1">
+        <code>event.preventDefault()</code>로 기본 동작을 막습니다.
+      </div>
+      <hr />
+      <button
+        class="answer-btn"
+        onclick="document.getElementById('answer1').style.display = 'block'"
+      >
+        정답 코드 보기
+      </button>
+      <div class="answer" id="answer1">
+        <pre>
+// 미션 A
+link.addEventListener("click", function(event) {
+  if (document.querySelector("#toggleBlock").checked) {
+    event.preventDefault();
+    alert("이동이 차단되었습니다!");
+  }
+});
+// 미션 B
+submitBtn.addEventListener("click", function(event) {
+  const name = document.querySelector("#nameField").value.trim();
+  const msg = document.querySelector("#result-msg");
+  if (!name) { msg.textContent = "❌ 이름을 입력해주세요!"; msg.className = "error"; }
+  else { msg.textContent = "✅ " + name + "님, 제출 성공!"; msg.className = "success"; }
+});</pre
+        >
+      </div>
+    </div>
+    <script>
+      document
+        .querySelector("#blockedLink")
+        .addEventListener("click", function (e) {
+          if (document.querySelector("#toggleBlock").checked) {
+            e.preventDefault();
+            alert("이동이 차단되었습니다!");
+          }
+        });
+      document
+        .querySelector("#submitBtn")
+        .addEventListener("click", function () {
+          const n = document.querySelector("#nameField").value.trim();
+          const m = document.querySelector("#result-msg");
+          if (!n) {
+            m.textContent = "❌ 이름을 입력해주세요!";
+            m.className = "error";
+          } else {
+            m.textContent = "✅ " + n + "님, 제출 성공!";
+            m.className = "success";
+          }
+        });
+    </script>
+  </body>
+</html>

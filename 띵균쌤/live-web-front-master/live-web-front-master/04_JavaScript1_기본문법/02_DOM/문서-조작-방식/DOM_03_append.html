@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>append</title>
+    <link rel="stylesheet" href="./assets/style.css" />
+  </head>
+  <body>
+    <script>
+      // 코드를 작성하시오.
+      const parent = document.createElement("div");
+      const child = document.createElement("p");
+
+      child.append("p태그의 내용");
+
+      parent.append(child);
+      document.body.append(parent);
+
+      // parent -> <div> -> child : <p> p태그의내용 </p> -> </div>
+    </script>
+  </body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>연습문제 03 - 배열</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background: #f8f9fa; color: #333; }
+    h1 { color: #2c3e50; border-bottom: 3px solid #27ae60; padding-bottom: 10px; }
+    h2 { color: #219a52; margin-top: 30px; }
+    .problem { background: #fff; border-left: 4px solid #27ae60; padding: 15px 20px; margin: 15px 0; border-radius: 0 8px 8px 0; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .hint { background: #fff3cd; border-left: 4px solid #ffc107; padding: 10px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; font-size: 0.9em; }
+    code { background: #e9ecef; padding: 2px 6px; border-radius: 4px; font-size: 0.95em; }
+    pre { background: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 8px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+
+  <h1>📝 연습문제 03 - 배열</h1>
+
+  <h2>문제 1: 배열 기본 조작</h2>
+  <div class="problem">
+    <p><code>fruits</code> 배열 <code>["사과", "바나나", "포도"]</code>를 만들고 아래 작업을 순서대로 수행하세요.</p>
+    <ol>
+      <li>배열 끝에 <code>"망고"</code> 추가 (push)</li>
+      <li>배열 앞에 <code>"딸기"</code> 추가 (unshift)</li>
+      <li>배열 끝 요소 제거 (pop) → 제거된 요소 출력</li>
+      <li>배열 앞 요소 제거 (shift) → 제거된 요소 출력</li>
+      <li>최종 배열과 길이를 출력</li>
+    </ol>
+  </div>
+
+  <h2>문제 2: forEach</h2>
+  <div class="problem">
+    <p>아래 배열의 각 요소를 <code>forEach</code>를 사용하여 <code>"1번: 국어"</code> 형식으로 출력하세요.</p>
+    <pre>const subjects = ["국어", "영어", "수학", "과학"];</pre>
+    <div class="hint">💡 힌트: forEach 콜백의 두 번째 매개변수는 인덱스(index)입니다.</div>
+  </div>
+
+  <h2>문제 3: map</h2>
+  <div class="problem">
+    <p>(1) 아래 숫자 배열의 각 요소를 <strong>3배</strong>로 만든 새 배열을 <code>map</code>으로 만드세요.</p>
+    <pre>const numbers = [2, 4, 6, 8, 10];</pre>
+    <p>(2) 아래 이름 배열에서 각 이름 뒤에 <code>"님"</code>을 붙인 새 배열을 만드세요.</p>
+    <pre>const names = ["철수", "영희", "민수"];</pre>
+    <p>결과: <code>["철수님", "영희님", "민수님"]</code></p>
+  </div>
+
+  <h2>문제 4: filter</h2>
+  <div class="problem">
+    <p>(1) 아래 배열에서 <strong>짝수만</strong> 필터링하세요.</p>
+    <pre>const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];</pre>
+    <p>(2) 아래 배열에서 <strong>가격이 10000원 이상</strong>인 상품만 필터링하세요.</p>
+    <pre>
+const products = [
+  { name: "연필", price: 500 },
+  { name: "노트북", price: 15000 },
+  { name: "지우개", price: 300 },
+  { name: "가방", price: 45000 },
+  { name: "볼펜", price: 1200 }
+];</pre>
+  </div>
+
+  <h2>문제 5: find, some, every</h2>
+  <div class="problem">
+    <p>아래 학생 배열을 사용하여 문제를 풀어보세요.</p>
+    <pre>
+const students = [
+  { name: "김철수", score: 85 },
+  { name: "이영희", score: 92 },
+  { name: "박민수", score: 78 },
+  { name: "최지은", score: 95 },
+  { name: "정한솔", score: 60 }
+];</pre>
+    <ol>
+      <li><code>find</code>: 점수가 90점 이상인 <strong>첫 번째</strong> 학생을 찾으세요.</li>
+      <li><code>some</code>: 점수가 100점인 학생이 <strong>있는지</strong> 확인하세요.</li>
+      <li><code>every</code>: <strong>모든</strong> 학생의 점수가 50점 이상인지 확인하세요.</li>
+    </ol>
+  </div>
+
+  <h2>문제 6: map + filter 조합</h2>
+  <div class="problem">
+    <p>문제 5의 <code>students</code> 배열에서:</p>
+    <p><strong>점수가 80점 이상</strong>인 학생들의 <strong>이름만</strong> 모은 배열을 만드세요.</p>
+    <p>결과: <code>["김철수", "이영희", "최지은"]</code></p>
+    <div class="hint">💡 힌트: filter로 먼저 걸러내고, map으로 이름만 추출하세요.</div>
+  </div>
+
+  <h2>문제 7: 전개 구문</h2>
+  <div class="problem">
+    <p>아래 두 배열을 <strong>전개 구문(…)</strong>으로 합치고, 중간에 <code>"토요일"</code>을 넣으세요.</p>
+    <pre>
+const weekdays = ["월", "화", "수", "목", "금"];
+const weekend = ["일"];
+// 결과: ["월", "화", "수", "목", "금", "토요일", "일"]</pre>
+  </div>
+
+  <h2>문제 8: 순회 방법 비교</h2>
+  <div class="problem">
+    <p>아래 배열을 <strong>세 가지 방법</strong>(for, for...of, forEach)으로 각각 순회하여 출력하세요.</p>
+    <pre>const colors = ["빨강", "주황", "노랑", "초록", "파랑"];</pre>
+  </div>
+
+  <script>
+    console.log("=== 연습문제 03: 배열 ===");
+    console.log("각 문제를 이 script 태그 안에서 풀어보세요!");
+    console.log("========================");
+
+    // ✏️ 문제 1: 배열 기본 조작
+
+
+    // ✏️ 문제 2: forEach
+
+
+    // ✏️ 문제 3: map
+
+
+    // ✏️ 문제 4: filter
+
+
+    // ✏️ 문제 5: find, some, every
+
+
+    // ✏️ 문제 6: map + filter 조합
+
+
+    // ✏️ 문제 7: 전개 구문
+
+
+    // ✏️ 문제 8: 순회 방법 비교
+
+
+  </script>
+
+</body>
+</html>

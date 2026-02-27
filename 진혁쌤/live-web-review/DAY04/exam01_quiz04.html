@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      console.log(sayHi()); // 결과는?
+      console.log(sayBye()); // 결과는?
+
+      function sayHi() {
+        return "안녕하세요!";
+      }
+
+      //   sayBye 에러 => 함수표현식 선언 전에 사용 불가
+      var sayBye = function () {
+        return "안녕히가세요!";
+      };
+    </script>
+  </body>
+</html>

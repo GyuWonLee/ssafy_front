@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let title = "자바스크립트 입문";
+      let author = "홍길동";
+      let price = 25000;
+
+      let proprityName = "별점";
+      let proprityValue = 4.9;
+
+      // → book 객체를 단축 속성으로 생성
+      const book = {
+        title,
+        author,
+        price,
+        [proprityName]: proprityValue, // 별점으로 넣을 수 있다. * 참고사항 시험엔 X
+      };
+
+      // 구조 분해 할당(문법)을 통해서 name, city 속성의 값을 꺼내기..!
+      const user = { name: "이영희", city: "서울", job: "개발자" };
+
+      // const name = user.name;
+      // const city = user.city;
+      const { name, city } = user;
+      console.log("name: " + name);
+      console.log("city: " + city);
+
+      console.log(book);
+    </script>
+  </body>
+</html>

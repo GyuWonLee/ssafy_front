@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // name 메모리 에 저장...
+
+        // name2 메모리에 저장... (초기화 메모...! 초기화완료!)
+
+        /* var : 재선언 재할당 기능 (선언 키워드 안쓰면 자동 var)
+           let : 재할당 가능 (설계상에서 선언문을 거치지 않고 사용하려하면 ERROR 발생!)
+           const : 둘다 불가능 (설계상에서 선언문을 거치지 않고 사용하려하면 ERROR 발생!) */
+        
+           // 아직 선언되지 않은 변수들에 대해 사용을 하고자 한다면,
+           // "마치.. 선언 그 자체가 끌어 올려진 것처럼 동작" -> "호이스팅"
+        console.log(name);
+        console.log(typeof(name));        // undefined
+        var name = null;                  //    ..
+        name = "홍길동";
+        
+        // -> let, const 가 "호이스팅" 현상을 방지하기 위해서 탄생...!
+        // console.log(name2); // 초기화X  사용하려고 한다~! ERROR!
+        let name2 = "김철수"; // 초기화 과정이 있음
+    
+    
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

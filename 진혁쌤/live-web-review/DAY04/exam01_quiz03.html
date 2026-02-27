@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // 화살표 함수 : 함수를 간결하게 작성할 수 있는 작성법
+      // var 함수명1 = (매개변수1, ...) => {...}
+
+      var square = (num) => {
+        return num ** 2;
+      };
+
+      // 화살표 함수에 매개변수가 1개만 존재할 때에...!
+      // -----> 소괄호  `(` `)` 생략 가능 !
+      var square = (num) => {
+        retrun ** 2;
+      };
+
+      // 2. 화살표 함수 내에서 실행할 표현식이 하나 뿐이면
+      // -----> 중괄호 `{` `}`  `return` 을 생략 가능!
+      var square = (num) => num ** 2;
+
+      console.log("2의 2제곱 값 : " + square(2));
+    </script>
+  </body>
+</html>

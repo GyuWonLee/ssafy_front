@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const defaults = { name: "게스트", age: 0, theme: "light" };
+      const userSettings = { name: "김철수", age: 25 };
+      // → mergedUser 만들기 (age는 28로)
+      const mergedUser = {
+        ...defaults,
+        ...userSettings, // 뒤에쓴 친구로 덮어써진당
+      };
+
+      console.log(mergedUser);
+    </script>
+  </body>
+</html>

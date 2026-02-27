@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // JS 객체 선언(할당)
+      const student = {
+        name: "김철수",
+        age: 22,
+        major: "컴퓨터공학",
+        grade: 3.8,
+      };
+
+      // 점(.) 표기법은 우리가 JS 객체 내에서 속성명으로 값을 할당하거나 가져올 때에 사용하는 문법
+      student.name = "홍길동";
+      console.log(student.name);
+      // 대괄호({}) 표기법
+      student.name = "김철수";
+      console.log(student["name"]);
+
+      console.log(student);
+    </script>
+  </body>
+</html>

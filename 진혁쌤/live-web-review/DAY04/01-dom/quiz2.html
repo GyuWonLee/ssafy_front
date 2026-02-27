@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>퀴즈 2 — 리스트 항목 삽입 위치 제어</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Noto Sans KR',sans-serif;background:#f5f5f7;color:#1d1d1f;min-height:100vh;line-height:1.75}
+    .top-bar{padding:16px 24px;background:#fff;border-bottom:1px solid #e5e5e7}
+    .top-bar a{color:#4f46e5;text-decoration:none;font-size:0.9rem}
+    .wrap{max-width:780px;margin:0 auto;padding:48px 24px 80px}
+    h1{font-size:1.6rem;font-weight:900;color:#1d1d1f;margin-bottom:6px}
+    .badge{display:inline-block;padding:3px 10px;border-radius:6px;font-size:0.75rem;font-weight:700;margin-bottom:20px}
+    .badge-quiz{background:#fff7ed;color:#ea580c}
+    .badge-app{background:#ecfdf5;color:#059669}
+    .mission{background:#fff;border:1px solid #e5e5e7;border-radius:12px;padding:24px;margin:20px 0}
+    .mission h3{color:#4f46e5;font-size:1rem;margin-bottom:10px}
+    .mission p,.mission li{color:#6b6b6e;font-size:0.92rem}
+    .mission ol{padding-left:20px;margin-top:8px}
+    .mission li{margin-bottom:4px}
+    pre{background:#fff;border:1px solid #e5e5e7;border-radius:10px;padding:20px;margin:16px 0;overflow-x:auto;font-family:'Fira Code',monospace;font-size:0.85rem;color:#4338ca;line-height:1.7}
+    code{font-family:'Fira Code',monospace;background:#eef2ff;padding:2px 6px;border-radius:4px;font-size:0.88rem;color:#4f46e5}
+    .hint-btn{background:#fff;border:1px solid #e5e5e7;color:#4f46e5;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:0.88rem;margin:12px 8px 0 0;font-family:'Noto Sans KR',sans-serif}
+    .hint-btn:hover{background:#eef2ff}
+    .hint{display:none;background:#eef2ff;border-left:3px solid #4f46e5;padding:16px 20px;border-radius:0 8px 8px 0;margin-top:16px;color:#3730a3;font-size:0.9rem}
+    .answer{display:none;margin-top:24px}
+    .answer-btn{background:#4f46e5;color:#fff;border:none;padding:10px 24px;border-radius:8px;cursor:pointer;font-size:0.92rem;font-family:'Noto Sans KR',sans-serif;font-weight:700}
+    .answer-btn:hover{background:#4338ca}
+    hr{border:none;border-top:1px solid #e5e5e7;margin:32px 0}
+    #practice-area{background:#fafafa;border:2px dashed #d1d5db;border-radius:12px;padding:24px;margin:20px 0}
+    #practice-area ul{list-style:none;padding:0}
+    #practice-area li{padding:10px 16px;margin:6px 0;border-radius:8px;font-size:0.92rem}
+    #practice-area li.original{background:#f0f0f2;color:#6b6b6e}
+    #practice-area li.new-first{background:#ecfdf5;color:#059669;border-left:3px solid #059669}
+    #practice-area li.new-middle{background:#fff7ed;color:#ea580c;border-left:3px solid #ea580c}
+    #practice-area li.new-last{background:#eef2ff;color:#4f46e5;border-left:3px solid #4f46e5}
+  </style>
+</head>
+<body>
+  <div class="top-bar"><a href="../index.html">← 목차로 돌아가기</a></div>
+  <div class="wrap">
+    <span class="badge badge-quiz">퀴즈 2</span>
+    <h1>리스트 항목 삽입 위치 제어</h1>
+    <div class="mission">
+      <h3>📝 미션</h3>
+      <p>이미 3개의 항목이 있는 리스트가 있습니다. 아래 세 가지 작업을 수행하세요:</p>
+      <ol>
+        <li><b>맨 앞</b>에 "🟢 첫 번째로 추가됨" 항목을 삽입 (<code>prepend</code> 사용)</li>
+        <li><b>두 번째 항목 앞</b>에 "🟡 중간에 추가됨" 항목을 삽입 (<code>insertBefore</code> 사용)</li>
+        <li><b>맨 뒤</b>에 "🔵 마지막으로 추가됨" 항목을 삽입 (<code>appendChild</code> 사용)</li>
+      </ol>
+    </div>
+    <div id="practice-area">
+      <ul id="myList">
+        <li class="original">항목 A</li>
+        <li class="original">항목 B</li>
+        <li class="original">항목 C</li>
+      </ul>
+    </div>
+    <pre>
+    <script>
+  const ulTag = document.querySelector("#myList");
+  // 1. 맨 앞에 추가 (prepend)
+  const liTag1 = document.createElement("li");
+  liTag1.textContent = "첫 번째로 추가됨";
+
+  // 2. 항목 B 앞에 삽입 (insertBefore)
+  //    힌트: ulTag.children[1] 이 "항목 B"
+  const liTag2 = document.createElement("li");
+  liTag2.textContent = "중간에 추가됨";
+
+  ulTag.insertBefore(liTag2, ulTag.children[2]);
+  
+  // 3. 맨 뒤에 추가 (appendChild)
+  const liTag3 = document.createElement("li");
+  liTag3.textContent = "마지막에 추가됨";
+  liTag.appendChild(liTag3); // 중간에 삽입하는 경우는 거의 없고 마지막이 중요!
+
+  </script>
+    <button class="hint-btn" onclick="document.getElementById('hint1').style.display='block'">💡 힌트 보기</button>
+    <div class="hint" id="hint1">
+      <code>prepend(node)</code> — 부모의 첫 자식 앞에 삽입<br>
+      <code>insertBefore(newNode, referenceNode)</code> — referenceNode 앞에 삽입<br>
+      <code>appendChild(node)</code> — 부모의 마지막 자식 뒤에 삽입
+    </div>
+    <hr>
+    <button class="answer-btn" onclick="document.getElementById('answer1').style.display='block'; runAnswer();">정답 보기 & 실행</button>
+    <div class="answer" id="answer1">
+      <pre>const ulTag = document.querySelector("#myList");
+
+const firstLi = document.createElement("li");
+firstLi.textContent = "🟢 첫 번째로 추가됨";
+firstLi.classList.add("new-first");
+ulTag.prepend(firstLi);
+
+const middleLi = document.createElement("li");
+middleLi.textContent = "🟡 중간에 추가됨";
+middleLi.classList.add("new-middle");
+ulTag.insertBefore(middleLi, ulTag.children[2]);
+
+const lastLi = document.createElement("li");
+lastLi.textContent = "🔵 마지막으로 추가됨";
+lastLi.classList.add("new-last");
+ulTag.appendChild(lastLi);</pre>
+    </div>
+  </div>
+  <script>
+    function runAnswer() {
+      if (document.querySelector(".new-first")) return;
+      const ulTag = document.querySelector("#myList");
+      const firstLi = document.createElement("li"); firstLi.textContent = "🟢 첫 번째로 추가됨"; firstLi.classList.add("new-first"); ulTag.prepend(firstLi);
+      const middleLi = document.createElement("li"); middleLi.textContent = "🟡 중간에 추가됨"; middleLi.classList.add("new-middle"); ulTag.insertBefore(middleLi, ulTag.children[2]);
+      const lastLi = document.createElement("li"); lastLi.textContent = "🔵 마지막으로 추가됨"; lastLi.classList.add("new-last"); ulTag.appendChild(lastLi);
+    }
+  </script>
+</body>
+</html>

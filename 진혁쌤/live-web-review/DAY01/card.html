@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>성산일출봉 카드</title>
+    <style>
+        /* 큰 영향을 미치는 margin, padding 0으로 바꾸기! */
+        *{
+            margin: 0;
+            padding: 0;
+            /* 테두리까지 계산,, 전체적인 크기 맞춰서 */
+            box-sizing: border-box;
+        }
+
+        .card{
+            width: 700px;
+            border: 2px black dotted;
+        }
+        
+        .card-nav{
+            margin: 18px;
+            /* 줄간을 1로 초기화! */
+            line-height: 1.2;
+        }
+
+        .card-nav-img > img {
+            height: 330PX;
+            width: 100%;
+        }
+        
+        .card-header{
+            background-color: #61ab5b;
+            text-align: center;
+        }
+
+        .card-nav-location{
+            background-color: #5dac59;
+            text-align: center;
+            color: white;
+        }
+
+        .card-nav-location2{
+            background-color: #5dac59;
+            text-align: center;
+            color: white;
+        }
+
+        /* 마진병합현상 억지로 고칠 수는 없어서...  */
+        .card-body{
+            margin: 18px;
+            margin-top: 36px;
+        }
+
+        /* 부모위치는 static 빼고 다 가능 */
+        .card-body-title{
+            position: relative;
+        }
+
+        .card-body-title > span{
+            position: absolute;
+            top: 0;
+            right: 0;
+        }
+
+        .card-body>p{
+            background-color: #f7efe8;
+            margin: 10px 0px;
+        }
+
+        .card-footer{
+            background-color: #1e6716;
+            text-align: right;
+            padding: 8px;
+            color: white;
+        }
+
+
+        
+
+    </style>
+</head>
+<body>
+    <!-- html태그 중첩을 해서 뼈대를 만들 것.. -->
+    <!-- 전체 카드를 렌더링 -->
+    <!-- 성산일출봉 카드 만들기 -->
+    <!-- div 태그에 스타일링을 위한 별도의 class 속성을 지정 -->
+
+    <div class="card">
+        <!-- 오늘의 명소 라는 글자가 있는 헤더 -->
+        <div class="card-header">
+            <h2>오늘의 명소</h2>
+        </div>
+        <!-- 이미지가 있는 그룹 -->
+        <div class="card-nav">
+        <!-- 이미지가 있는 태그 -->
+            <div class="card-nav-img">
+                <img src="성산일출봉.png" alt="성산일출봉">
+            </div>
+            <div class="card-nav-location">
+                <h3>제주도</h3>
+            </div>
+            <div class="card-nav-location2">
+                <h3>성산일출봉</h3>
+            </div>
+        </div>
+
+        <!-- 설명란이 있는 그룹 -->
+        <div class="card-body">
+            <div class="card-body-title">
+                <h3>제주도 서귀포시 성산읍</h3>
+                <span>2020.03.23</span>
+            </div>
+            <hr/>
+            <p>
+                성산일출봉은 제주도의 다른 오름들과는 달리 마그마가 물속에서 분출하면서 만들어진 수성화산체다. 화산활동시 분출된 뜨거운 마그마가 차가운 바닷물과 만나면서 화산재가 습기를 많이 머금어 끈끈한 성질을 띄게 되었고, 이것이 층을 이루면서 쌓인 것이 성산일출봉이다.
+            </p>
+        </div>
+
+        <!-- 저작권이 있는 그룹 -->
+        <div class="card-footer">
+            <span>&copy; SSAFY</span>
+        </div> 
+    </div>
+</body>
+</html>

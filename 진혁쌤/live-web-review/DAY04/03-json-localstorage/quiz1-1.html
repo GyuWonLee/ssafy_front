@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const data = '{"x": 10, "y": 20}';
+      // "10" + "20" = "1020"
+      const obj = JSON.parse(data);
+      console.log(obj.x + obj.y); // 결과: 30
+
+      const bad = JSON.parse("hello"); // 결과: Syntax Error
+    </script>
+  </body>
+</html>

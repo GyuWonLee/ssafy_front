@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>EventLoop</h1>
+    <script>
+      // 순서대로 출력해보기
+      // Hi
+      // a
+      // b
+      // c
+      // Bye
+
+      // 코드를 작성하세요. (setTimeout() 활용)
+
+      console.log("Hi");
+      console.log("a");
+      console.log("b");
+      console.log("c");
+      console.log("bye");
+
+      window.setTimeout(function () {
+        console.log("Hi");
+      }, 0);
+
+      setTimeout(function () {
+        console.log("Bye");
+      }, 0);
+      setTimeout(function () {
+        console.log("b");
+      }, 0);
+      setTimeout(function () {
+        console.log("c");
+      }, 0);
+      setTimeout(function () {
+        console.log("a");
+      }, 0);
+
+      // 배경색 바꾸기 코드를 작성하세요. (setInterval() 활용)
+      // 주기적인 작업을 수행하겠다.
+      // 1초마다 배경색이 바뀌도록 코드를 작성하세요.
+      window.setInterval(() => {
+        const bodyTagColor = document.body.style.backgroundColor;
+        if (bodyTagColor === "red") {
+          document.body.style.backgroundColor = "blue";
+        } else {
+          document.body.style.backgroundColor = "red";
+        }
+      }, 1000);
+    </script>
+  </body>
+</html>

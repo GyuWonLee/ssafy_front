@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const company = {
+        name: "테크회사",
+        ceo: {
+          name: "박대표",
+        },
+        cto: {
+          name: "홍사장",
+        },
+      };
+
+      // 에러 발생 가능한 코드들을 안전하게 수정하세요
+      // console.log(company.ceo.name); // 이건 OK
+      // if (company.cto && company.cto.name) {
+      //   console.log(company.cto.name);
+      // } // 에러! cto가 없음
+      // 옵셔널 체이닝 (?.)
+      // -> 중첩되어 있는 속성(객체)에 대해서 안전하게 속성을 접근하기 위한 문법!
+      console.log(company.cto);
+      console.log(company.cto?.name); // null이나 undefined일때 체인인 문법을 무시
+      // 옵셔널 체이닝을 남용하면 가독성이 너무 떨어진다..ㅠㅠ
+      console.log(company.ceo.fire?.()); // 메서드가 있는지 없는지 모르겠당 알아두면 좋음
+      // console.log(company.ceo.address.city); // 에러! address가 없음
+    </script>
+  </body>
+</html>

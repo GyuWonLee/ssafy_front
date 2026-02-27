@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>prevent</title>
+    <link rel="stylesheet" href="./assets/style.css" />
+  </head>
+  <body>
+    <div>
+      <h1>Do Copy My Text</h1>
+    </div>
+    <script>
+      // 코드를 작성하시오.
+      const h1Tag = document.querySelector("h1");
+
+      h1Tag.addEventListener("copy", function (event) {
+        event.preventDefault();
+        alert("복사가 안돼용");
+      });
+
+      // input 타입이 password였을 때 복사가 안됨..
+    </script>
+  </body>
+</html>

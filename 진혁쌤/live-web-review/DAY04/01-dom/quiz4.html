@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>응용 — 할 일 목록 (Todo List)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Noto Sans KR',sans-serif;background:#f5f5f7;color:#1d1d1f;min-height:100vh;line-height:1.75}
+    .top-bar{padding:16px 24px;background:#fff;border-bottom:1px solid #e5e5e7}
+    .top-bar a{color:#4f46e5;text-decoration:none;font-size:0.9rem}
+    .wrap{max-width:780px;margin:0 auto;padding:48px 24px 80px}
+    h1{font-size:1.6rem;font-weight:900;margin-bottom:6px}
+    .badge{display:inline-block;padding:3px 10px;border-radius:6px;font-size:0.75rem;font-weight:700;background:#ecfdf5;color:#059669;margin-bottom:20px}
+    .mission{background:#fff;border:1px solid #e5e5e7;border-radius:12px;padding:24px;margin:20px 0}
+    .mission h3{color:#4f46e5;font-size:1rem;margin-bottom:10px}
+    .mission p,.mission li{color:#6b6b6e;font-size:0.92rem}
+    .mission ol{padding-left:20px;margin-top:8px}.mission li{margin-bottom:4px}
+    pre{background:#fff;border:1px solid #e5e5e7;border-radius:10px;padding:20px;margin:16px 0;overflow-x:auto;font-family:'Fira Code',monospace;font-size:0.85rem;color:#4338ca;line-height:1.7}
+    code{font-family:'Fira Code',monospace;background:#eef2ff;padding:2px 6px;border-radius:4px;font-size:0.88rem;color:#4f46e5}
+    .answer{display:none;margin-top:24px}
+    .answer-btn{background:#4f46e5;color:#fff;border:none;padding:10px 24px;border-radius:8px;cursor:pointer;font-size:0.92rem;font-family:'Noto Sans KR',sans-serif;font-weight:700}
+    hr{border:none;border-top:1px solid #e5e5e7;margin:32px 0}
+    #todo-app{background:#fff;border:1px solid #e5e5e7;border-radius:14px;padding:28px;margin:20px 0}
+    #todo-app h2{font-size:1.2rem;color:#1d1d1f;margin-bottom:16px}
+    .input-row{display:flex;gap:10px;margin-bottom:20px}
+    .input-row input{flex:1;background:#fafafa;border:1px solid #d1d5db;color:#1d1d1f;padding:12px 16px;border-radius:10px;font-size:0.95rem;font-family:'Noto Sans KR',sans-serif}
+    .input-row input::placeholder{color:#aaa}
+    .input-row button{background:#ea580c;color:#fff;border:none;padding:12px 20px;border-radius:10px;cursor:pointer;font-weight:700;font-size:0.95rem;font-family:'Noto Sans KR',sans-serif;white-space:nowrap}
+    .input-row button:hover{background:#c2410c}
+    #todo-list{list-style:none;padding:0}
+    #todo-list li{display:flex;align-items:center;gap:12px;padding:12px 16px;margin:6px 0;background:#fafafa;border:1px solid #ebebed;border-radius:10px;transition:all 0.2s;animation:slideIn 0.25s ease}
+    @keyframes slideIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+    #todo-list li:hover{background:#f0f0f2}
+    #todo-list li.done span{text-decoration:line-through;color:#bbb}
+    #todo-list li span{flex:1;font-size:0.92rem;cursor:pointer}
+    #todo-list li .del-btn{background:none;border:none;color:#ccc;cursor:pointer;font-size:1rem;padding:4px 8px;border-radius:4px}
+    #todo-list li .del-btn:hover{color:#ef4444;background:#fef2f2}
+    .stats{margin-top:16px;font-size:0.82rem;color:#999}
+  </style>
+</head>
+<body>
+  <div class="top-bar"><a href="../index.html">← 목차로 돌아가기</a></div>
+  <div class="wrap">
+    <span class="badge">응용</span>
+    <h1>할 일 목록 (Todo List)</h1>
+    <div class="mission">
+      <h3>📝 미션</h3>
+      <p>DOM 조작 + 이벤트를 종합하여 할 일 목록 앱을 완성하세요.</p>
+      <ol>
+        <li>"추가" 버튼 클릭 <b>또는 Enter 키</b>로 할 일을 추가</li>
+        <li>할 일 텍스트를 클릭하면 <b>완료 토글</b> (취소선 표시)</li>
+        <li>✕ 버튼으로 항목 삭제</li>
+        <li>이벤트 위임(버블링)을 활용하여 <code>#todo-list</code>에 하나의 핸들러로 처리</li>
+        <li>남은 할 일 개수를 하단에 표시</li>
+      </ol>
+    </div>
+    <div id="todo-app">
+      <h2>📋 Todo</h2>
+      <div class="input-row">
+        <input type="text" id="todoInput" placeholder="할 일을 입력하세요...">
+        <button id="addTodoBtn">추가</button>
+      </div>
+      <ul id="todo-list"></ul>
+      <div class="stats" id="stats"></div>
+    </div>
+    <pre>&lt;script&gt;
+  const input = document.querySelector("#todoInput");
+  const addBtn = document.querySelector("#addTodoBtn");
+  const list = document.querySelector("#todo-list");
+
+  function updateStats() {
+    const total = list.querySelectorAll("li").length;
+    const done = list.querySelectorAll("li.done").length;
+    document.querySelector("#stats").textContent = `총 ${total}개 중 ${total-done}개 남음`;
+  }
+
+  function addTodo() {
+    const text = input.value.trim();
+    if (!text) return;
+    // 1. li, span, 삭제버튼 생성
+    // 2. 조립 후 list에 추가
+    // 3. input 초기화 & updateStats()
+  }
+
+  addBtn.addEventListener("click", addTodo);
+  input.addEventListener("keyup", function(e) { if(e.key==="Enter") addTodo(); });
+
+  // 이벤트 위임
+  list.addEventListener("click", function(e) {
+    // span 클릭 → 완료 토글
+    // del-btn 클릭 → 삭제
+    updateStats();
+  });
+&lt;/script&gt;</pre>
+    <hr>
+    <button class="answer-btn" onclick="document.getElementById('answer1').style.display='block'">정답 코드 보기</button>
+    <div class="answer" id="answer1">
+      <pre>function addTodo() {
+  const text = input.value.trim();
+  if (!text) return;
+  const li = document.createElement("li");
+  const span = document.createElement("span");
+  span.textContent = text;
+  const delBtn = document.createElement("button");
+  delBtn.classList.add("del-btn");
+  delBtn.textContent = "✕";
+  li.appendChild(span);
+  li.appendChild(delBtn);
+  list.appendChild(li);
+  input.value = "";
+  updateStats();
+}
+list.addEventListener("click", function(e) {
+  if (e.target.tagName === "SPAN") e.target.parentNode.classList.toggle("done");
+  if (e.target.classList.contains("del-btn")) e.target.parentNode.remove();
+  updateStats();
+});</pre>
+    </div>
+  </div>
+  <script>
+    const input=document.querySelector("#todoInput"),addBtn=document.querySelector("#addTodoBtn"),list=document.querySelector("#todo-list"),statsEl=document.querySelector("#stats");
+    function updateStats(){const t=list.querySelectorAll("li").length,d=list.querySelectorAll("li.done").length;statsEl.textContent=t?`총 ${t}개 중 ${t-d}개 남음`:"";}
+    function addTodo(){const t=input.value.trim();if(!t)return;const li=document.createElement("li"),sp=document.createElement("span");sp.textContent=t;const db=document.createElement("button");db.classList.add("del-btn");db.textContent="✕";li.appendChild(sp);li.appendChild(db);list.appendChild(li);input.value="";input.focus();updateStats();}
+    addBtn.addEventListener("click",addTodo);input.addEventListener("keyup",function(e){if(e.key==="Enter")addTodo();});
+    list.addEventListener("click",function(e){if(e.target.tagName==="SPAN")e.target.parentNode.classList.toggle("done");if(e.target.classList.contains("del-btn"))e.target.parentNode.remove();updateStats();});
+  </script>
+</body>
+</html>

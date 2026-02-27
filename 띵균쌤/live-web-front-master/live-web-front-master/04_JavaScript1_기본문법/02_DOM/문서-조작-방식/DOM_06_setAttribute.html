@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>setAttribute</title>
+    <link rel="stylesheet" href="./assets/style.css" />
+  </head>
+  <body>
+    <script>
+      // 코드를 작성하시오.
+      // 매개변수 속성에 추가
+      const imgTag = document.createElement("img");
+
+      imgTag.setAttribute("src", "./assets/dixon.png");
+      imgTag.width = 200;
+
+      document.querySelector("#main").append(imgTag);
+    </script>
+  </body>
+</html>

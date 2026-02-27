@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>응용 — 동적 프로필 카드 생성기</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Fira+Code:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Noto Sans KR", sans-serif;
+        background: #f5f5f7;
+        color: #1d1d1f;
+        min-height: 100vh;
+        line-height: 1.75;
+      }
+      .top-bar {
+        padding: 16px 24px;
+        background: #fff;
+        border-bottom: 1px solid #e5e5e7;
+      }
+      .top-bar a {
+        color: #4f46e5;
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .wrap {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 48px 24px 80px;
+      }
+      h1 {
+        font-size: 1.6rem;
+        font-weight: 900;
+        color: #1d1d1f;
+        margin-bottom: 6px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+      .badge-quiz {
+        background: #fff7ed;
+        color: #ea580c;
+      }
+      .badge-app {
+        background: #ecfdf5;
+        color: #059669;
+      }
+      .mission {
+        background: #fff;
+        border: 1px solid #e5e5e7;
+        border-radius: 12px;
+        padding: 24px;
+        margin: 20px 0;
+      }
+      .mission h3 {
+        color: #4f46e5;
+        font-size: 1rem;
+        margin-bottom: 10px;
+      }
+      .mission p,
+      .mission li {
+        color: #6b6b6e;
+        font-size: 0.92rem;
+      }
+      .mission ol {
+        padding-left: 20px;
+        margin-top: 8px;
+      }
+      .mission li {
+        margin-bottom: 4px;
+      }
+      pre {
+        background: #fff;
+        border: 1px solid #e5e5e7;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 16px 0;
+        overflow-x: auto;
+        font-family: "Fira Code", monospace;
+        font-size: 0.85rem;
+        color: #4338ca;
+        line-height: 1.7;
+      }
+      code {
+        font-family: "Fira Code", monospace;
+        background: #eef2ff;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.88rem;
+        color: #4f46e5;
+      }
+      .hint-btn {
+        background: #fff;
+        border: 1px solid #e5e5e7;
+        color: #4f46e5;
+        padding: 8px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.88rem;
+        margin: 12px 8px 0 0;
+        font-family: "Noto Sans KR", sans-serif;
+      }
+      .hint-btn:hover {
+        background: #eef2ff;
+      }
+      .hint {
+        display: none;
+        background: #eef2ff;
+        border-left: 3px solid #4f46e5;
+        padding: 16px 20px;
+        border-radius: 0 8px 8px 0;
+        margin-top: 16px;
+        color: #3730a3;
+        font-size: 0.9rem;
+      }
+      .answer {
+        display: none;
+        margin-top: 24px;
+      }
+      .answer-btn {
+        background: #4f46e5;
+        color: #fff;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.92rem;
+        font-family: "Noto Sans KR", sans-serif;
+        font-weight: 700;
+      }
+      .answer-btn:hover {
+        background: #4338ca;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid #e5e5e7;
+        margin: 32px 0;
+      }
+      .form-area {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 20px 0;
+      }
+      .form-area input {
+        background: #fff;
+        border: 1px solid #d1d5db;
+        color: #1d1d1f;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-family: "Noto Sans KR", sans-serif;
+        flex: 1;
+        min-width: 140px;
+      }
+      .form-area input::placeholder {
+        color: #aaa;
+      }
+      .form-area button {
+        background: #059669;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 0.9rem;
+        font-family: "Noto Sans KR", sans-serif;
+      }
+      .form-area button:hover {
+        background: #047857;
+      }
+      #card-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin: 20px 0;
+        min-height: 60px;
+      }
+      .profile-card {
+        background: #fff;
+        border: 1px solid #e5e5e7;
+        border-radius: 14px;
+        padding: 20px;
+        width: 220px;
+        position: relative;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        animation: fadeIn 0.3s ease;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .profile-card .avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        font-weight: 900;
+        color: #fff;
+        margin-bottom: 12px;
+      }
+      .profile-card .name {
+        font-weight: 700;
+        color: #1d1d1f;
+        font-size: 1rem;
+        margin-bottom: 2px;
+      }
+      .profile-card .role {
+        color: #4f46e5;
+        font-size: 0.82rem;
+      }
+      .profile-card .delete-btn {
+        position: absolute;
+        top: 10px;
+        right: 12px;
+        background: none;
+        border: none;
+        color: #ccc;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+      .profile-card .delete-btn:hover {
+        color: #ef4444;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar"><a href="../index.html">← 목차로 돌아가기</a></div>
+    <div class="wrap">
+      <span class="badge badge-app">응용</span>
+      <h1>동적 프로필 카드 생성기</h1>
+      <div class="mission">
+        <h3>📝 미션</h3>
+        <p>이름과 역할을 입력받아 프로필 카드를 동적으로 생성하세요.</p>
+        <ol>
+          <li>
+            "추가" 버튼 클릭 시 <code>#card-container</code>에 프로필 카드를
+            생성
+          </li>
+          <li>
+            카드에는 이름 첫 글자로 만든 아바타(div), 이름(p.name),
+            역할(p.role)이 포함
+          </li>
+          <li>
+            각 카드에 "✕" 삭제 버튼을 달아서 클릭 시 해당 카드를
+            <code>remove()</code>
+          </li>
+          <li>입력값이 비어있으면 추가하지 않기</li>
+        </ol>
+      </div>
+      <div class="form-area">
+        <input type="text" id="nameInput" placeholder="이름 입력" />
+        <input
+          type="text"
+          id="roleInput"
+          placeholder="역할 입력 (예: 개발자)"
+        />
+        <button id="addBtn">+ 추가</button>
+      </div>
+      <div id="card-container"></div>
+      <script>
+        const nameInput = document.querySelector("#nameInput");
+        const roleInput = document.querySelector("#roleInput");
+        const addBtn = document.querySelector("#addBtn");
+        const container = document.querySelector("#card-container");
+        const colors = [
+          "#4f46e5",
+          "#ea580c",
+          "#059669",
+          "#ef4444",
+          "#7c3aed",
+          "#db2777",
+        ];
+
+        addBtn.addEventListener("click", function () {
+          // 1. 입력값 가져오기 & 빈값 체크
+          const name = nameInput.value;
+          const role = roleInput.value;
+          if (name === "" || role === "") {
+            return;
+          }
+          // 2. 카드 div 생성 (class: profile-card)
+          const cardTag = document.createElement("div");
+          cardTag.classList.add("profile-card");
+
+          // 3. 아바타 div 생성 (class: avatar, 배경색 랜덤, 이름 첫글자)
+          const avatarTag = document.createElement("div");
+          avatarTag.classList.add("avatar");
+          // "background-color" -> backgroundColor
+          avatarTag.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+          avatarTag.textContent = name.charAt(0);
+
+          // 4. 이름 p 생성 (class: name)
+          const nameTag = document.createElement("p");
+          nameTag.classList.add("name");
+          nameTag.textContent = name;
+
+          // 5. 역할 p 생성 (class: role)
+          const roleTag = document.createElement("p");
+          roleTag.classList.add("role");
+          roleTag.textContent = role;
+
+          // 6. 삭제 버튼 생성 (class: delete-btn, 텍스트: ✕)
+          const deleteTag = document.createElement("button");
+          deleteTag.classList.add("delete-btn");
+          deleteTag.textContent = "X";
+
+          // 7. 모두 카드에 appendChild 후, container에 추가
+          cardTag.appendChild(avatarTag);
+          cardTag.appendChild(nameTag);
+          cardTag.appendChild(roleTag);
+          cardTag.appendChild(deleteTag);
+
+          // container에 추가
+          const container = document.querySelector("#card-container");
+          container.appendChild(cardTag);
+
+          // 8. 입력 필드 초기화
+          nameInput.value = "";
+          roleInput.value = "";
+        });
+      </script>
+      <button
+        class="hint-btn"
+        onclick="document.getElementById('hint1').style.display = 'block'"
+      >
+        💡 힌트 보기
+      </button>
+      <div class="hint" id="hint1">
+        랜덤 색상: <code>colors[Math.floor(Math.random() * colors.length)]</code
+        ><br />
+        이름 첫 글자: <code>name.charAt(0)</code><br />
+        삭제: <code>card.remove()</code>
+      </div>
+      <hr />
+      <button
+        class="answer-btn"
+        onclick="document.getElementById('answer1').style.display = 'block'"
+      >
+        정답 코드 보기
+      </button>
+      <div class="answer" id="answer1">
+        <pre>
+addBtn.addEventListener("click", function() {
+  const name = nameInput.value.trim();
+  const role = roleInput.value.trim();
+  if (!name || !role) return;
+  const card = document.createElement("div");
+  card.classList.add("profile-card");
+  const avatar = document.createElement("div");
+  avatar.classList.add("avatar");
+  avatar.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+  avatar.textContent = name.charAt(0);
+  const nameP = document.createElement("p");
+  nameP.classList.add("name");
+  nameP.textContent = name;
+  const roleP = document.createElement("p");
+  roleP.classList.add("role");
+  roleP.textContent = role;
+  const delBtn = document.createElement("button");
+  delBtn.classList.add("delete-btn");
+  delBtn.textContent = "✕";
+  delBtn.addEventListener("click", function() { card.remove(); });
+  card.appendChild(avatar);
+  card.appendChild(nameP);
+  card.appendChild(roleP);
+  card.appendChild(delBtn);
+  container.appendChild(card);
+  nameInput.value = ""; roleInput.value = "";
+});</pre
+        >
+      </div>
+    </div>
+    <script>
+      const nameInput = document.querySelector("#nameInput");
+      const roleInput = document.querySelector("#roleInput");
+      const addBtn = document.querySelector("#addBtn");
+      const container = document.querySelector("#card-container");
+      const colors = [
+        "#4f46e5",
+        "#ea580c",
+        "#059669",
+        "#ef4444",
+        "#7c3aed",
+        "#db2777",
+      ];
+      addBtn.addEventListener("click", function () {
+        const name = nameInput.value.trim();
+        const role = roleInput.value.trim();
+        if (!name || !role) return;
+        const card = document.createElement("div");
+        card.classList.add("profile-card");
+        const avatar = document.createElement("div");
+        avatar.classList.add("avatar");
+        avatar.style.backgroundColor =
+          colors[Math.floor(Math.random() * colors.length)];
+        avatar.textContent = name.charAt(0);
+        const nameP = document.createElement("p");
+        nameP.classList.add("name");
+        nameP.textContent = name;
+        const roleP = document.createElement("p");
+        roleP.classList.add("role");
+        roleP.textContent = role;
+        const delBtn = document.createElement("button");
+        delBtn.classList.add("delete-btn");
+        delBtn.textContent = "✕";
+        delBtn.addEventListener("click", function () {
+          card.remove();
+        });
+        card.appendChild(avatar);
+        card.appendChild(nameP);
+        card.appendChild(roleP);
+        card.appendChild(delBtn);
+        container.appendChild(card);
+        nameInput.value = "";
+        roleInput.value = "";
+      });
+    </script>
+  </body>
+</html>
