@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
@@ -9,6 +9,15 @@
     <div id="msg-view"></div>
     <button id="get-data">요청</button>
 
-    <script></script>
+    <script>
+      // 1. 버튼을 가져와서 이벤트를 걸어야한다.
+      const btn = document.querySelector("#get-data");
+      btn.addEventListener("click", function () {
+        // 2. XMLHttpRequest 객체를 생성한다.
+        const xhr = new XMLHttpRequest();
+        // 3. open() 메서드로 준비한다.
+        xhr.open("GET", "./data/hello.txt");
+      });
+    </script>
   </body>
 </html>
